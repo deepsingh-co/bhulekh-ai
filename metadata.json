@@ -1,0 +1,6 @@
+{
+  "name": "Bhulekh AI",
+  "description": "Government Land Record Digitization Platform with AI-assisted OCR, human verification workflow, and public GIS records portal.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
