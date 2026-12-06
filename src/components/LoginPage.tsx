@@ -236,7 +236,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
-          <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          <div className="grid items-start gap-10 min-[900px]:grid-cols-[1.05fr_0.95fr] min-[900px]:gap-8 lg:gap-14">
             {/* Hero Panel */}
             <section className="animate-landing-up" aria-labelledby="landing-title">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
@@ -246,7 +246,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
               <h1
                 id="landing-title"
-                className="mt-5 max-w-xl text-3xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-4xl lg:text-[2.85rem]"
+                className="mt-5 max-w-xl text-3xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-4xl min-[1200px]:text-[2.85rem]"
               >
                 {t('citizen_hero_title')}
                 <span className="mt-2 block bg-gradient-to-r from-[#166534] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
@@ -327,7 +327,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             <section
               id="secure-signin"
               aria-labelledby="signin-title"
-              className="animate-landing-up-delayed scroll-mt-24 lg:sticky lg:top-24"
+              className="mx-auto w-full max-w-xl animate-landing-up-delayed scroll-mt-24 min-[900px]:max-w-none min-[900px]:sticky min-[900px]:top-24"
             >
               <div className="relative">
                 <div
