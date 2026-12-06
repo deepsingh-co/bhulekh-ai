@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
+  ChevronRight,
   Landmark,
   Languages,
   LogIn,
@@ -87,7 +89,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
 
       {/* Public Header */}
       <header className="sticky top-0 z-30 border-b border-emerald-950/10 bg-[#F4F7F2]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => goTo('landing')}
@@ -102,7 +104,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
                 <span className="truncate text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">
                   {t('platform_name')}
                 </span>
-                <span className="hidden shrink-0 items-center rounded-full border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 sm:inline-flex">
+                <span className="hidden shrink-0 items-center rounded-full border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 xl:inline-flex">
                   Govt of India
                 </span>
               </span>
@@ -112,30 +114,51 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
             </span>
           </button>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Landing page sections">
-            {NAV_ITEMS.map((item) => (
+          {currentView === 'landing' ? (
+            <nav className="hidden flex-1 items-center justify-center min-[960px]:flex" aria-label="Landing page sections">
+              <div className="flex items-center gap-0.5 rounded-full border border-slate-200/80 bg-white/60 p-1 shadow-sm">
+                {NAV_ITEMS.map((item) => (
+                  <button
+                    key={item.sectionId}
+                    type="button"
+                    onClick={() => goToSection(item.sectionId)}
+                    className="cursor-pointer rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-white hover:text-emerald-900 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </nav>
+          ) : (
+            <nav className="hidden flex-1 items-center justify-center gap-2 min-[960px]:flex" aria-label="Breadcrumb">
               <button
-                key={item.sectionId}
                 type="button"
-                onClick={() => goToSection(item.sectionId)}
-                className="cursor-pointer rounded-lg px-3 py-2 text-[11px] font-semibold text-slate-600 transition hover:bg-white/80 hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                onClick={() => goTo('landing')}
+                className="inline-flex cursor-pointer items-center rounded py-1.5 text-[11px] font-semibold text-slate-600 transition hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
-                {item.label}
+                Home
               </button>
-            ))}
-          </nav>
+              <ChevronRight className="h-3 w-3 text-slate-400" aria-hidden="true" />
+              <span aria-current="page" className="text-[11px] font-bold text-slate-700">
+                {currentView === 'login' ? 'Secure sign-in' : 'Citizen registration'}
+              </span>
+            </nav>
+          )}
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setIsLangModalOpen(true)}
               className="flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-300 bg-white/80 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-              aria-label={`${t('select_language')}: ${languageOption.name}`}
+              aria-label={`${t('select_language')}: ${languageOption.name} (${languageOption.code.toUpperCase()})`}
             >
               <Languages className="h-4 w-4 text-emerald-700" />
               <span className="hidden sm:inline">{languageOption.flag}</span>
-              <span>{languageOption.nativeName}</span>
+              <span className="uppercase sm:hidden">{languageOption.code}</span>
+              <span className="hidden sm:inline">{languageOption.nativeName}</span>
             </button>
+
+            <span className="hidden h-6 w-px bg-slate-200 sm:block" aria-hidden="true" />
 
             <div className="hidden items-center gap-2 md:flex">
               {currentView !== 'login' && signInButton}
@@ -145,7 +168,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
             <button
               type="button"
               onClick={() => setIsMenuOpen((open) => !open)}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white/80 text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 md:hidden"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white/80 text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-[960px]:hidden"
               aria-expanded={isMenuOpen}
               aria-controls="public-mobile-menu"
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -155,22 +178,33 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
           </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Compact navigation menu for mobile and tablet */}
         {isMenuOpen && (
-          <div id="public-mobile-menu" className="border-t border-slate-200/80 bg-[#F4F7F2] px-4 py-3 md:hidden">
-            <nav className="flex flex-col gap-1" aria-label="Mobile landing page sections">
-              {NAV_ITEMS.map((item) => (
+          <div id="public-mobile-menu" className="border-t border-slate-200/80 bg-[#F4F7F2] px-4 py-3 min-[960px]:hidden">
+            <nav className="flex flex-col gap-1" aria-label="Public navigation">
+              {currentView === 'landing' ? (
+                NAV_ITEMS.map((item) => (
+                  <button
+                    key={item.sectionId}
+                    type="button"
+                    onClick={() => goToSection(item.sectionId)}
+                    className="rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                  >
+                    {item.label}
+                  </button>
+                ))
+              ) : (
                 <button
-                  key={item.sectionId}
                   type="button"
-                  onClick={() => goToSection(item.sectionId)}
-                  className="rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                  onClick={() => goTo('landing')}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                 >
-                  {item.label}
+                  <ArrowLeft className="h-3.5 w-3.5 text-emerald-700" />
+                  Back to landing page
                 </button>
-              ))}
+              )}
             </nav>
-            <div className="mt-3 flex flex-col gap-2 border-t border-slate-200/80 pt-3">
+            <div className="mt-3 flex flex-col gap-2 border-t border-slate-200/80 pt-3 md:hidden">
               {currentView !== 'login' && signInButton}
               {currentView !== 'signup' && signUpButton}
             </div>
