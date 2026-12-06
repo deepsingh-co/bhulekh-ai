@@ -142,17 +142,13 @@ function BhulekhApp() {
   };
 
   useEffect(() => {
-    const initAuthAndData = async () => {
-      if (!getStoredToken() || !getStoredUser()) {
-        const res = await loginUser('rajesh.sharma@bhulekh.gov.in', 'GovPortal@2026', 'GOVERNMENT_OFFICER');
-        if (res.success && res.data) {
-          setCurrentUser(res.data.user);
-        }
-      }
+    // The public landing page is the entry point for new visitors.
+    // Only restore the workspace when a valid session is already stored.
+    if (currentUser && getStoredToken()) {
       fetchAllData();
-    };
-
-    initAuthAndData();
+    } else {
+      setIsLoading(false);
+    }
   }, []);
 
   // Authenticated Role switching
@@ -217,6 +213,7 @@ function BhulekhApp() {
         onLoginSuccess={(user) => {
           setCurrentUser(user);
           setActiveTab(user.role === 'CITIZEN' ? 'citizen_portal' : 'dashboard');
+          fetchAllData();
         }}
       />
     );
