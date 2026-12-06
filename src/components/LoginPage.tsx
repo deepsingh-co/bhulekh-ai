@@ -202,7 +202,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   Govt of India
                 </span>
               </div>
-              <p className="truncate text-[11px] text-slate-500 sm:text-xs">{t('department')}</p>
+              <p className="truncate text-[11px] text-slate-600 sm:text-xs">{t('department')}</p>
             </div>
           </div>
 
@@ -307,7 +307,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 ))}
               </dl>
 
-              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
                 <span className="inline-flex items-center gap-1">
                   <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
                   NIC / NICNET compatible
@@ -401,7 +401,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                           Sign in as
                         </span>
-                        <span className="text-[10px] text-slate-400">4 role-based dashboards</span>
+                        <span className="text-[10px] text-slate-600">4 role-based dashboards</span>
                       </div>
                       <div role="group" aria-label="Select user role" className="mt-2 grid grid-cols-2 gap-1.5">
                         {rolePresets.map((preset) => {
@@ -520,7 +520,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                             />
                             Keep me signed in
                           </label>
-                          <span className="text-[10px] text-slate-400">Demo credentials pre-filled</span>
+                          <span className="text-[10px] text-slate-600">Demo credentials pre-filled</span>
                         </div>
 
                         <button
@@ -625,7 +625,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   </div>
                 </div>
 
-                <p className="mt-3 text-center text-[10px] leading-relaxed text-slate-500">
+                <p className="mt-3 text-center text-[10px] leading-relaxed text-slate-600">
                   New user? Portal access is provisioned by your district administrator.
                 </p>
               </div>
@@ -637,7 +637,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             <p className="text-center text-[11px] text-slate-500 sm:text-left">
               An initiative under the Digital India Land Records Modernisation Programme (DILRMP 2.0)
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
               <span>NIC</span>
               <span>DigiLocker</span>
               <span>MeitY</span>
