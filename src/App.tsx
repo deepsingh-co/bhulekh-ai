@@ -2,7 +2,10 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { User, UserRole, LandRecord, AuditLogEntry, NavigationTab } from './types';
 import { GovernmentHeader } from './components/GovernmentHeader';
 import { Sidebar } from './components/Sidebar';
+import { LandingPage } from './components/LandingPage';
 import { LoginPage } from './components/LoginPage';
+import { SignupPage } from './components/SignupPage';
+import type { PublicView } from './components/public/PublicLayout';
 import { GovOfficerDashboard } from './components/GovOfficerDashboard';
 import { VerificationOfficerDashboard } from './components/VerificationOfficerDashboard';
 import { DistrictAdminDashboard } from './components/DistrictAdminDashboard';
@@ -52,6 +55,7 @@ import {
 function BhulekhApp() {
   // Authentication State
   const [currentUser, setCurrentUser] = useState<User | null>(() => getStoredUser());
+  const [publicView, setPublicView] = useState<PublicView>('landing');
 
   // Navigation & Mobile Drawer State
   const [activeTab, setActiveTab] = useState<NavigationTab>('dashboard');
@@ -204,19 +208,33 @@ function BhulekhApp() {
   const handleLogout = async () => {
     await logoutUser();
     setCurrentUser(null);
+    setPublicView('landing');
+    window.scrollTo(0, 0);
   };
 
-  // If user is logged out, display official Government Login Screen
+  const handlePublicNavigate = (view: PublicView) => {
+    setPublicView(view);
+    window.scrollTo(0, 0);
+  };
+
+  const handleAuthenticated = (user: User) => {
+    setCurrentUser(user);
+    setActiveTab(user.role === 'CITIZEN' ? 'citizen_portal' : 'dashboard');
+    setPublicView('landing');
+    fetchAllData();
+  };
+
+  // Public entry: marketing landing page, dedicated sign-in and citizen registration.
   if (!currentUser) {
-    return (
-      <LoginPage
-        onLoginSuccess={(user) => {
-          setCurrentUser(user);
-          setActiveTab(user.role === 'CITIZEN' ? 'citizen_portal' : 'dashboard');
-          fetchAllData();
-        }}
-      />
-    );
+    if (publicView === 'login') {
+      return <LoginPage onLoginSuccess={handleAuthenticated} onNavigate={handlePublicNavigate} />;
+    }
+
+    if (publicView === 'signup') {
+      return <SignupPage onSignupSuccess={handleAuthenticated} onNavigate={handlePublicNavigate} />;
+    }
+
+    return <LandingPage onNavigate={handlePublicNavigate} />;
   }
 
   return (

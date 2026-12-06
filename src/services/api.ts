@@ -122,6 +122,31 @@ export async function loginUser(email?: string, password?: string, role?: UserRo
   return res;
 }
 
+export interface CitizenRegistrationInput {
+  name: string;
+  email: string;
+  password: string;
+  phone?: string;
+  state?: string;
+  district?: string;
+  taluka?: string;
+}
+
+export async function registerCitizen(
+  input: CitizenRegistrationInput
+): Promise<ApiResponse<{ user: User; accessToken: string; refreshToken: string }>> {
+  const res = await apiFetch<{ user: User; accessToken: string; refreshToken: string }>('/api/v1/auth/register', {
+    method: 'POST',
+    body: JSON.stringify(input)
+  });
+
+  if (res.success && res.data) {
+    setStoredSession(res.data.accessToken, res.data.refreshToken, res.data.user);
+  }
+
+  return res;
+}
+
 export async function logoutUser(): Promise<void> {
   try {
     await apiFetch('/api/v1/auth/logout', { method: 'POST' });
