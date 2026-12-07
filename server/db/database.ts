@@ -34,6 +34,13 @@ class TableStore<T extends { id: string }> {
     if (fs.existsSync(this.filePath)) {
       try {
         const raw = fs.readFileSync(this.filePath, 'utf-8');
+        // Empty files are normal on a fresh checkout: the table will be
+        // seeded below. Do not treat them as corruption.
+        if (!raw.trim()) {
+          this.memoryCache.clear();
+          this.isLoaded = true;
+          return;
+        }
         const items: T[] = JSON.parse(raw);
         this.memoryCache.clear();
         for (const item of items) {

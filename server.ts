@@ -70,14 +70,112 @@ app.get('/api/v1/system/integrations', async (req: Request, res: Response) => {
 // 1. AUTHENTICATION & SESSION MANAGEMENT
 // ==========================================
 
+// Public citizen self-registration
+app.post('/api/v1/auth/register', (req: Request, res: Response) => {
+  const { name, email, password, phone, state, district, taluka } = req.body || {};
+
+  if (!name || !email || !password) {
+    return res.status(400).json({
+      success: false,
+      message: 'Full name, email address and password are mandatory.'
+    });
+  }
+
+  const normalizedEmail = String(email).trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
+  }
+
+  if (String(password).length < 8) {
+    return res.status(400).json({ success: false, message: 'Password must be at least 8 characters long.' });
+  }
+
+  const existing = db.users.findOne(u => u.email.toLowerCase() === normalizedEmail);
+  if (existing) {
+    return res.status(409).json({
+      success: false,
+      message: 'An account with this email address already exists. Please sign in instead.'
+    });
+  }
+
+  const targetDistrict = district || 'Nashik';
+  const targetTaluka = taluka || targetDistrict;
+  const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+  const newUser = db.users.insert({
+    id: `usr_cit_${Date.now()}`,
+    employeeId: `CIT-${String(Math.floor(100000 + Math.random() * 900000))}`,
+    name: String(name).trim(),
+    email: normalizedEmail,
+    passwordHash: hashPassword(String(password)),
+    phone: phone ? String(phone).trim() : '',
+    district: targetDistrict,
+    taluka: targetTaluka,
+    role: 'CITIZEN',
+    designation: 'Landowner / Citizen',
+    active: true,
+    createdAt: timestamp,
+    lastLogin: timestamp
+  });
+
+  const { accessToken, refreshToken } = generateTokens(newUser, true);
+  createSession(
+    newUser,
+    accessToken,
+    refreshToken,
+    req.ip || '10.24.112.45',
+    req.headers['user-agent'] || 'Government Web Portal',
+    true
+  );
+
+  db.auditLogs.insert({
+    id: `aud_${Date.now()}`,
+    recordId: 'SYSTEM',
+    user: newUser.name,
+    role: newUser.role,
+    action: 'CITIZEN_REGISTERED',
+    oldValue: 'No account',
+    newValue: `Citizen account created${state ? ` for ${state}` : ''} (${newUser.district})`,
+    timestamp,
+    ipAddress: req.ip || '10.24.112.45',
+    device: req.headers['user-agent'] || 'Portal Browser',
+    remarks: 'Public self-registration through the citizen portal'
+  });
+
+  return res.status(201).json({
+    success: true,
+    message: `Welcome to Bhulekh AI, ${newUser.name}. Your citizen account is ready.`,
+    data: {
+      user: {
+        id: newUser.id,
+        employeeId: newUser.employeeId,
+        name: newUser.name,
+        email: newUser.email,
+        role: newUser.role,
+        district: newUser.district,
+        taluka: newUser.taluka,
+        designation: newUser.designation,
+        phone: newUser.phone,
+        active: newUser.active
+      },
+      accessToken,
+      refreshToken
+    }
+  });
+});
+
 // Login with email and password, or role switch
 app.post('/api/v1/auth/login', (req: Request, res: Response) => {
-  const { email, password, role, rememberMe } = req.body;
+  const { email, password, role, rememberMe } = req.body || {};
+  const identifier = typeof email === 'string' ? email.trim() : '';
 
   let user: UserEntity | undefined;
 
-  if (email) {
-    user = db.users.findOne(u => u.email.toLowerCase() === email.toLowerCase());
+  if (identifier) {
+    const normalizedIdentifier = identifier.toLowerCase();
+    user = db.users.findOne(u =>
+      u.email.toLowerCase() === normalizedIdentifier ||
+      u.employeeId.toLowerCase() === normalizedIdentifier
+    );
   } else if (role) {
     user = db.users.findOne(u => u.role === role);
   }
@@ -97,8 +195,13 @@ app.post('/api/v1/auth/login', (req: Request, res: Response) => {
   }
 
   // Password verification:
-  if (password && password !== 'GovPortal@2026') {
-    const isMatch = comparePassword(password, user.passwordHash);
+  const suppliedPassword = typeof password === 'string' ? password : '';
+  const isDemoPassword =
+    suppliedPassword === 'GovPortal@2026' ||
+    suppliedPassword.trim() === 'GovPortal@2026';
+
+  if (suppliedPassword && !isDemoPassword) {
+    const isMatch = comparePassword(suppliedPassword, user.passwordHash);
     if (!isMatch) {
       return res.status(401).json({
         success: false,

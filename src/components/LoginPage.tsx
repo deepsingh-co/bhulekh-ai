@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { User, UserRole } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
-import { LanguageSelectorModal } from './LanguageSelectorModal';
+import { PublicLayout, PublicView } from './public/PublicLayout';
 import {
   AlertCircle,
+  ArrowLeft,
   ArrowRight,
   BadgeCheck,
   Building2,
@@ -15,21 +16,17 @@ import {
   Globe2,
   KeyRound,
   Landmark,
-  Languages,
   Lock,
   Mail,
-  MapPin,
-  QrCode,
-  ScanLine,
-  Search,
   ShieldCheck,
-  Sparkles,
+  UserPlus,
   UserRound,
 } from 'lucide-react';
 import { loginUser } from '../services/api';
 
 interface LoginPageProps {
   onLoginSuccess: (user: User) => void;
+  onNavigate: (view: PublicView) => void;
 }
 
 interface RolePreset {
@@ -37,34 +34,46 @@ interface RolePreset {
   name: string;
   email: string;
   labelKey: string;
+  description: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const LANDING_FEATURES = [
+const ROLE_PRESETS: RolePreset[] = [
   {
-    icon: ScanLine,
-    title: 'AI-assisted OCR',
-    description: 'Field extraction with human-in-the-loop review',
+    role: 'GOVERNMENT_OFFICER',
+    name: 'Rajesh Sharma',
+    email: 'rajesh.sharma@bhulekh.gov.in',
+    labelKey: 'role_gov_officer',
+    description: 'Upload, OCR and process district records',
+    icon: Building2,
   },
   {
-    icon: QrCode,
-    title: 'Tamper-proof QR',
-    description: 'SHA-256 sealed, instantly verifiable extracts',
+    role: 'VERIFICATION_OFFICER',
+    name: 'Dr. Sunita Kulkarni',
+    email: 'sunita.kulkarni@bhulekh.gov.in',
+    labelKey: 'role_ver_officer',
+    description: 'Review AI extraction and digitally sign',
+    icon: FileCheck2,
   },
   {
-    icon: MapPin,
-    title: 'Cadastral GIS',
-    description: 'Parcel-level boundaries and map intelligence',
+    role: 'DISTRICT_ADMIN',
+    name: 'Vikramaditya Patil, IAS',
+    email: 'dm.nashik@maharashtra.gov.in',
+    labelKey: 'role_dist_admin',
+    description: 'District KPIs, disputes and staff access',
+    icon: Landmark,
+  },
+  {
+    role: 'CITIZEN',
+    name: 'Anurudh Singh',
+    email: 'anurudh.singh@gmail.com',
+    labelKey: 'role_citizen',
+    description: 'Search, verify and download extracts',
+    icon: UserRound,
   },
 ];
 
-const COVERAGE_STATS = [
-  { value: '28 + 8', label: 'States & Union Territories' },
-  { value: '11', label: 'Scheduled languages' },
-  { value: '99.2%', label: 'AI OCR accuracy' },
-];
-
-export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
+export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate }) => {
   const { currentLanguage, languageOption, setLanguage, supportedLanguages, t } = useLanguage();
   const [selectedRole, setSelectedRole] = useState<UserRole>('GOVERNMENT_OFFICER');
   const [email, setEmail] = useState('rajesh.sharma@bhulekh.gov.in');
@@ -76,50 +85,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const [otpMessage, setOtpMessage] = useState('');
   const [loginError, setLoginError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isLangModalOpen, setIsLangModalOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
-  const rolePresets: RolePreset[] = [
-    {
-      role: 'GOVERNMENT_OFFICER',
-      name: 'Rajesh Sharma',
-      email: 'rajesh.sharma@bhulekh.gov.in',
-      labelKey: 'role_gov_officer',
-      icon: Building2,
-    },
-    {
-      role: 'VERIFICATION_OFFICER',
-      name: 'Dr. Sunita Kulkarni',
-      email: 'sunita.kulkarni@bhulekh.gov.in',
-      labelKey: 'role_ver_officer',
-      icon: FileCheck2,
-    },
-    {
-      role: 'DISTRICT_ADMIN',
-      name: 'Vikramaditya Patil, IAS',
-      email: 'dm.nashik@maharashtra.gov.in',
-      labelKey: 'role_dist_admin',
-      icon: Landmark,
-    },
-    {
-      role: 'CITIZEN',
-      name: 'Anurudh Singh',
-      email: 'anurudh.singh@gmail.com',
-      labelKey: 'role_citizen',
-      icon: UserRound,
-    },
-  ];
 
   const handleRoleSelect = (preset: RolePreset) => {
     setSelectedRole(preset.role);
     setEmail(preset.email);
+    setPassword('GovPortal@2026');
     setLoginError('');
-  };
-
-  const focusSignIn = (role: UserRole) => {
-    const preset = rolePresets.find((item) => item.role === role);
-    if (preset) handleRoleSelect(preset);
-    document.getElementById('secure-signin')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleStandardLogin = async (e: React.FormEvent) => {
@@ -133,11 +105,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       if (res.success && res.data) {
         onLoginSuccess(res.data.user);
       } else {
-        setLoginError(res.message || 'Authentication failed. Please verify credentials.');
+        setLoginError(res.message || 'Authentication failed. Please verify your credentials.');
       }
-    } catch (err: any) {
+    } catch {
       setIsLoading(false);
-      setLoginError('Unable to connect to government authentication gateway.');
+      setLoginError('Unable to connect to the government authentication gateway. Please try again.');
     }
   };
 
@@ -162,173 +134,137 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   };
 
   const handleVerifyOtpAndLogin = async () => {
-    if (otp === '123456' || otp.length === 6) {
-      setIsLoading(true);
-      const res = await loginUser(email, undefined, selectedRole, rememberMe);
-      setIsLoading(false);
-      if (res.success && res.data) {
-        onLoginSuccess(res.data.user);
-      } else {
-        setOtpMessage('Login with OTP failed. Please try password login.');
-      }
+    if (otp.length !== 6) {
+      setOtpMessage('Invalid OTP. Please enter the 6-digit demonstration code 123456.');
+      return;
+    }
+
+    setIsLoading(true);
+    const res = await loginUser(email, undefined, selectedRole, rememberMe);
+    setIsLoading(false);
+    if (res.success && res.data) {
+      onLoginSuccess(res.data.user);
     } else {
-      setOtpMessage('Invalid OTP. Please enter 123456.');
+      setOtpMessage('Login with OTP failed. Please try password sign-in instead.');
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F7F2] text-slate-900 flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
-      {/* Government Tricolor Top Ribbon */}
-      <div className="h-1.5 w-full flex shrink-0" aria-hidden="true">
-        <div className="h-full w-1/3 bg-[#FF9933]" />
-        <div className="h-full w-1/3 bg-white" />
-        <div className="h-full w-1/3 bg-[#138808]" />
-      </div>
-
-      {/* Landing Header */}
-      <header className="sticky top-0 z-30 border-b border-emerald-950/10 bg-[#F4F7F2]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#166534] to-[#0b3d22] text-white shadow-lg shadow-emerald-900/15 ring-1 ring-white/20">
-              <Landmark className="h-5 w-5 text-amber-300" />
-              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#F4F7F2] bg-amber-400" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="truncate text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">
-                  {t('platform_name')}
-                </span>
-                <span className="hidden shrink-0 items-center rounded-full border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 sm:inline-flex">
-                  Govt of India
-                </span>
-              </div>
-              <p className="truncate text-[11px] text-slate-600 sm:text-xs">{t('department')}</p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsLangModalOpen(true)}
-              className="flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-300 bg-white/80 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-              aria-label={`${t('select_language')}: ${languageOption.name}`}
-            >
-              <Languages className="h-4 w-4 text-emerald-700" />
-              <span className="hidden sm:inline">{languageOption.flag}</span>
-              <span>{languageOption.nativeName}</span>
-            </button>
-            <span className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white/70 px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 md:flex">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-              256-bit SSL
-            </span>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Landing Area */}
-      <main className="relative flex-1">
-        {/* Decorative backdrop */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <PublicLayout currentView="login" onNavigate={onNavigate}>
+      <section className="relative overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="cadastral-grid absolute inset-0" />
-          <div className="absolute -left-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-emerald-200/45 blur-3xl" />
-          <div className="absolute right-[-10rem] top-24 h-[28rem] w-[28rem] rounded-full bg-amber-100/70 blur-3xl" />
-          <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-teal-100/50 blur-3xl" />
+          <div className="absolute -left-40 -top-32 h-[30rem] w-[30rem] rounded-full bg-emerald-200/40 blur-3xl" />
+          <div className="absolute right-[-8rem] top-24 h-[24rem] w-[24rem] rounded-full bg-amber-100/60 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
-          <div className="grid items-start gap-10 min-[900px]:grid-cols-[1.05fr_0.95fr] min-[900px]:gap-8 lg:gap-14">
-            {/* Hero Panel */}
-            <section className="animate-landing-up" aria-labelledby="landing-title">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                DILRMP 2.0 · Digital India Mission
-              </div>
+        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <button
+            type="button"
+            onClick={() => onNavigate('landing')}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg text-[11px] font-bold text-slate-600 transition hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to home
+          </button>
 
-              <h1
-                id="landing-title"
-                className="mt-5 max-w-xl text-3xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-4xl min-[1200px]:text-[2.85rem]"
-              >
-                {t('citizen_hero_title')}
-                <span className="mt-2 block bg-gradient-to-r from-[#166534] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
-                  Verified. Transparent. Yours.
+          <div className="mt-5 grid items-start gap-8 min-[900px]:grid-cols-[0.92fr_1.08fr] min-[900px]:gap-10 lg:gap-14">
+            {/* Context panel */}
+            <div className="animate-landing-up">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                Secure single sign-on
+              </span>
+
+              <h1 className="mt-4 text-3xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-4xl">
+                One account.
+                <span className="mt-1 block bg-gradient-to-r from-[#166534] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
+                  Every land record service.
                 </span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                {t('citizen_hero_sub')}
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
+                Sign in with your department-issued officer credentials or your citizen account to reach your role-based workspace.
               </p>
 
-              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <button
-                  type="button"
-                  onClick={() => focusSignIn('CITIZEN')}
-                  className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#166534] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-[#14532d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-                >
-                  <Search className="h-4 w-4" />
-                  Search land records
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => focusSignIn('GOVERNMENT_OFFICER')}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-5 py-2.5 text-xs font-bold text-slate-800 shadow-sm backdrop-blur transition hover:border-emerald-300 hover:bg-white hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-                >
-                  <Building2 className="h-4 w-4 text-emerald-700" />
-                  Officer sign-in
-                </button>
-              </div>
-
-              <ul className="mt-7 grid gap-2.5 sm:grid-cols-3">
-                {LANDING_FEATURES.map((feature) => {
-                  const Icon = feature.icon;
+              <div className="mt-6 space-y-2">
+                {ROLE_PRESETS.map((preset, index) => {
+                  const Icon = preset.icon;
                   return (
-                    <li
-                      key={feature.title}
-                      className="group rounded-xl border border-slate-200/80 bg-white/70 p-3 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-white hover:shadow-md"
+                    <button
+                      key={preset.role}
+                      type="button"
+                      onClick={() => handleRoleSelect(preset)}
+                      className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3 text-left shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+                        selectedRole === preset.role
+                          ? 'border-emerald-300 bg-white ring-1 ring-emerald-600/15'
+                          : 'border-slate-200/80 bg-white/60 hover:border-emerald-200 hover:bg-white'
+                      }`}
                     >
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 transition group-hover:bg-emerald-600 group-hover:text-white">
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                          selectedRole === preset.role
+                            ? 'bg-[#166534] text-white'
+                            : 'bg-emerald-50 text-emerald-700'
+                        }`}
+                      >
                         <Icon className="h-4 w-4" />
                       </span>
-                      <h2 className="mt-2.5 text-[11px] font-bold text-slate-900">{feature.title}</h2>
-                      <p className="mt-0.5 text-[10px] leading-snug text-slate-500">{feature.description}</p>
-                    </li>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-2">
+                          <span className="truncate text-xs font-bold text-slate-900">{t(preset.labelKey)}</span>
+                          <span className="shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-slate-500">
+                            0{index + 1}
+                          </span>
+                        </span>
+                        <span className="mt-0.5 block truncate text-[10.5px] text-slate-500">{preset.description}</span>
+                      </span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-300" />
+                    </button>
                   );
                 })}
-              </ul>
+              </div>
 
-              <dl className="mt-5 grid grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-slate-200/80 bg-white/70 py-3.5 shadow-sm backdrop-blur">
-                {COVERAGE_STATS.map((stat) => (
-                  <div key={stat.label} className="px-3 text-center first:text-left last:text-right">
-                    <dd className="text-lg font-black tracking-tight text-emerald-900 sm:text-xl">{stat.value}</dd>
-                    <dt className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-500 sm:text-[10px]">
-                      {stat.label}
-                    </dt>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
                 <span className="inline-flex items-center gap-1">
-                  <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
-                  NIC / NICNET compatible
+                  <Lock className="h-3.5 w-3.5 text-emerald-600" />
+                  JWT session
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                  Aadhaar-ready authentication
+                  <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  Audited access
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Globe2 className="h-3.5 w-3.5 text-emerald-600" />
-                  Pan-India coverage
+                  {supportedLanguages.length} languages
                 </span>
-              </p>
-            </section>
+              </div>
 
-            {/* Secure Sign-In Card */}
-            <section
-              id="secure-signin"
-              aria-labelledby="signin-title"
-              className="mx-auto w-full max-w-xl animate-landing-up-delayed scroll-mt-24 min-[900px]:max-w-none min-[900px]:sticky min-[900px]:top-24"
-            >
+              <div className="mt-6 rounded-2xl border border-slate-200/80 bg-white/70 p-4 shadow-sm backdrop-blur">
+                <div className="flex items-start gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-100">
+                    <UserPlus className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h2 className="text-xs font-bold text-slate-900">New to the portal?</h2>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">
+                      Citizens can create an account in a few steps. Officer accounts are provisioned by the district administrator.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('signup')}
+                      className="mt-2 inline-flex cursor-pointer items-center gap-1 text-[11px] font-bold text-emerald-700 transition hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                    >
+                      Create a citizen account
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Sign-in card */}
+            <div className="animate-landing-up-delayed">
               <div className="relative">
                 <div
                   aria-hidden="true"
@@ -337,18 +273,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 <div className="relative overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_24px_80px_-28px_rgba(6,78,59,0.45)] ring-1 ring-slate-900/5">
                   <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-amber-300 to-[#138808]" />
 
-                  <div className="p-5 sm:p-6">
+                  <div className="p-5 sm:p-7">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-emerald-700">
-                          <ShieldCheck className="h-4 w-4" />
-                          Secure single sign-on
+                          <Lock className="h-4 w-4" />
+                          Authorised access
                         </div>
-                        <h2 id="signin-title" className="mt-1 text-xl font-black tracking-tight text-slate-950">
-                          Access your dashboard
-                        </h2>
+                        <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">Sign in</h2>
                         <p className="mt-0.5 text-[11px] text-slate-500">
-                          Authorised officers and citizens only.
+                          Use your registered email address and password.
                         </p>
                       </div>
                       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-700">
@@ -360,6 +294,49 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       </span>
                     </div>
 
+                    {/* Role selection */}
+                    <div className="mt-5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Sign in as
+                      </span>
+                      <div role="group" aria-label="Select user role" className="mt-2 grid grid-cols-2 gap-1.5">
+                        {ROLE_PRESETS.map((preset) => {
+                          const Icon = preset.icon;
+                          const isSelected = selectedRole === preset.role;
+                          return (
+                            <button
+                              key={preset.role}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => handleRoleSelect(preset)}
+                              className={`flex cursor-pointer items-center gap-2 rounded-xl border p-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
+                                isSelected
+                                  ? 'border-emerald-600 bg-emerald-50/70 shadow-sm ring-1 ring-emerald-600/20'
+                                  : 'border-slate-200 bg-white hover:border-emerald-200 hover:bg-slate-50'
+                              }`}
+                            >
+                              <span
+                                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
+                                  isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'
+                                }`}
+                              >
+                                <Icon className="h-3.5 w-3.5" />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate text-[11px] font-bold leading-tight text-slate-900">
+                                  {t(preset.labelKey)}
+                                </span>
+                                <span className="mt-0.5 block truncate text-[9.5px] font-medium leading-tight text-slate-500">
+                                  {preset.name}
+                                </span>
+                              </span>
+                              {isSelected && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
                     {/* Language quick-switch */}
                     <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2.5">
                       <div className="flex items-center justify-between gap-2">
@@ -367,14 +344,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                           <Globe2 className="h-3.5 w-3.5 text-emerald-600" />
                           {t('select_language')}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => setIsLangModalOpen(true)}
-                          className="inline-flex cursor-pointer items-center gap-0.5 rounded text-[10px] font-bold text-emerald-700 transition hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
-                        >
-                          All 11
-                          <ChevronRight className="h-3 w-3" />
-                        </button>
+                        <span className="text-[10px] font-semibold text-slate-500">{languageOption.nativeName}</span>
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1">
                         {supportedLanguages.slice(0, 7).map((lang) => (
@@ -395,60 +365,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       </div>
                     </div>
 
-                    {/* Role selection */}
-                    <div className="mt-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                          Sign in as
-                        </span>
-                        <span className="text-[10px] text-slate-600">4 role-based dashboards</span>
-                      </div>
-                      <div role="group" aria-label="Select user role" className="mt-2 grid grid-cols-2 gap-1.5">
-                        {rolePresets.map((preset) => {
-                          const Icon = preset.icon;
-                          const isSelected = selectedRole === preset.role;
-                          return (
-                            <button
-                              key={preset.role}
-                              type="button"
-                              aria-pressed={isSelected}
-                              onClick={() => handleRoleSelect(preset)}
-                              title={`${preset.name} — ${t(preset.labelKey)}`}
-                              className={`flex cursor-pointer items-center gap-2 rounded-xl border p-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
-                                isSelected
-                                  ? 'border-emerald-600 bg-emerald-50/70 shadow-sm ring-1 ring-emerald-600/20'
-                                  : 'border-slate-200 bg-white hover:border-emerald-200 hover:bg-slate-50'
-                              }`}
-                            >
-                              <span
-                                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
-                                  isSelected
-                                    ? 'bg-emerald-600 text-white'
-                                    : 'bg-slate-100 text-slate-500'
-                                }`}
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="block truncate text-[11px] font-bold leading-tight text-slate-900">
-                                  {preset.name}
-                                </span>
-                                <span className="mt-0.5 block truncate text-[9.5px] font-medium leading-tight text-slate-500">
-                                  {t(preset.labelKey)}
-                                </span>
-                              </span>
-                              {isSelected && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Login Form */}
                     {!showForgotPassword ? (
                       <form onSubmit={handleStandardLogin} className="mt-4 space-y-3">
                         {loginError && (
-                          <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-800">
+                          <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-800">
                             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
                             <div>
                               <p className="font-semibold">Authentication failed</p>
@@ -459,7 +379,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
                         <div>
                           <label htmlFor="login-email" className="block text-[11px] font-semibold text-slate-700">
-                            Registered email / Employee ID
+                            Registered email address
                           </label>
                           <div className="relative mt-1">
                             <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -470,7 +390,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                               autoComplete="username"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                              className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                             />
                           </div>
                         </div>
@@ -497,7 +417,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                               autoComplete="current-password"
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
-                              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-10 font-mono text-xs text-slate-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                              className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-10 font-mono text-xs text-slate-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                             />
                             <button
                               type="button"
@@ -520,13 +440,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                             />
                             Keep me signed in
                           </label>
-                          <span className="text-[10px] text-slate-600">Demo credentials pre-filled</span>
+                          <span className="text-[10px] text-slate-500">Demo password pre-filled</span>
                         </div>
 
                         <button
                           type="submit"
                           disabled={isLoading}
-                          className="group mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#166534] to-[#15803d] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:from-[#14532d] hover:to-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="group mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#166534] to-[#15803d] px-4 py-3 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:from-[#14532d] hover:to-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {isLoading ? (
                             <>
@@ -542,7 +462,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                         </button>
                       </form>
                     ) : (
-                      /* OTP Reset Flow */
                       <div className="mt-4 space-y-3 rounded-xl border border-amber-200 bg-amber-50/60 p-3.5">
                         <div className="flex items-start justify-between gap-2">
                           <h3 className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
@@ -608,7 +527,20 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       </div>
                     )}
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[10px] text-slate-500">
+                    <div className="mt-5 border-t border-slate-100 pt-4">
+                      <p className="text-center text-[11px] text-slate-500">
+                        New citizen?{' '}
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('signup')}
+                          className="cursor-pointer font-bold text-emerald-700 transition hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                        >
+                          Create an account
+                        </button>
+                      </p>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
                       <span className="inline-flex items-center gap-1">
                         <Lock className="h-3 w-3 text-emerald-600" />
                         256-bit TLS encrypted
@@ -625,37 +557,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   </div>
                 </div>
 
-                <p className="mt-3 text-center text-[10px] leading-relaxed text-slate-600">
-                  New user? Portal access is provisioned by your district administrator.
+                <p className="mt-3 text-center text-[10px] leading-relaxed text-slate-500">
+                  Demonstration environment · Use only synthetic records
                 </p>
               </div>
-            </section>
-          </div>
-
-          {/* Trust strip */}
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-5 sm:flex-row lg:mt-14">
-            <p className="text-center text-[11px] text-slate-500 sm:text-left">
-              An initiative under the Digital India Land Records Modernisation Programme (DILRMP 2.0)
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-              <span>NIC</span>
-              <span>DigiLocker</span>
-              <span>MeitY</span>
-              <span>SIH 2026</span>
             </div>
           </div>
         </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white/60">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 px-4 py-4 text-center text-[11px] text-slate-500 sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <p>© 2026 Government of India · Ministry of Rural Development</p>
-          <p>National Portal of India — Land Record Digitization Framework under DILRMP 2.0</p>
-        </div>
-      </footer>
-
-      <LanguageSelectorModal isOpen={isLangModalOpen} onClose={() => setIsLangModalOpen(false)} />
-    </div>
+      </section>
+    </PublicLayout>
   );
 };

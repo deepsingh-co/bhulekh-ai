@@ -4,6 +4,24 @@ const TOKEN_KEY = 'bhulekh_access_token';
 const REFRESH_TOKEN_KEY = 'bhulekh_refresh_token';
 const USER_KEY = 'bhulekh_active_user';
 
+// These endpoints establish or recover a session, so they must never send a
+// previously stored access token. A stale token would otherwise be rejected
+// by the server before the login/register/OTP handler runs.
+const PUBLIC_AUTH_ENDPOINTS = new Set([
+  '/api/v1/auth/login',
+  '/api/v1/auth/register',
+  '/api/v1/auth/refresh',
+  '/api/v1/auth/forgot-password',
+  '/api/v1/auth/reset-password',
+  '/api/v1/auth/otp/send',
+  '/api/v1/auth/otp/verify'
+]);
+
+function isPublicAuthEndpoint(endpoint: string): boolean {
+  const pathname = endpoint.split('?')[0].replace(/\/+$/, '');
+  return PUBLIC_AUTH_ENDPOINTS.has(pathname);
+}
+
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }
@@ -38,6 +56,7 @@ export function clearStoredSession() {
  * Robust fetch wrapper with automatic JWT Authorization header and token refresh
  */
 export async function apiFetch<T = any>(endpoint: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
+  const isPublicAuth = isPublicAuthEndpoint(endpoint);
   const token = getStoredToken();
   const headers = new Headers(options.headers || {});
 
@@ -45,7 +64,7 @@ export async function apiFetch<T = any>(endpoint: string, options: RequestInit =
     headers.set('Content-Type', 'application/json');
   }
 
-  if (token) {
+  if (token && !isPublicAuth) {
     headers.set('Authorization', `Bearer ${token}`);
   }
 
@@ -55,8 +74,8 @@ export async function apiFetch<T = any>(endpoint: string, options: RequestInit =
       headers,
     });
 
-    // Handle token expiration
-    if (response.status === 401 && getStoredRefreshToken()) {
+    // A failed session refresh must never block a fresh sign-in.
+    if (!isPublicAuth && response.status === 401 && getStoredRefreshToken()) {
       const refreshed = await attemptTokenRefresh();
       if (refreshed) {
         headers.set('Authorization', `Bearer ${getStoredToken()}`);
@@ -67,8 +86,29 @@ export async function apiFetch<T = any>(endpoint: string, options: RequestInit =
       }
     }
 
-    const data = await response.json();
-    return data;
+    const rawBody = await response.text();
+    if (!rawBody) {
+      return {
+        success: response.ok,
+        message: response.ok
+          ? 'Request completed with an empty response.'
+          : `The authentication server returned an empty response (${response.status}).`
+      };
+    }
+
+    try {
+      return JSON.parse(rawBody) as ApiResponse<T>;
+    } catch {
+      const looksLikeHtml = rawBody.trimStart().startsWith('<');
+      console.error(`API returned a non-JSON response [${endpoint}] (${response.status})`);
+      return {
+        success: false,
+        message: looksLikeHtml
+          ? 'The API server is not reachable at this address. Start it with "npm run dev" and open http://localhost:3000.'
+          : `The server returned an invalid response (${response.status}).`,
+        error: rawBody.slice(0, 200)
+      };
+    }
   } catch (error: any) {
     console.error(`API Fetch Error [${endpoint}]:`, error);
     return {
@@ -113,6 +153,31 @@ export async function loginUser(email?: string, password?: string, role?: UserRo
   const res = await apiFetch<{ user: User; accessToken: string; refreshToken: string }>('/api/v1/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password, role, rememberMe })
+  });
+
+  if (res.success && res.data) {
+    setStoredSession(res.data.accessToken, res.data.refreshToken, res.data.user);
+  }
+
+  return res;
+}
+
+export interface CitizenRegistrationInput {
+  name: string;
+  email: string;
+  password: string;
+  phone?: string;
+  state?: string;
+  district?: string;
+  taluka?: string;
+}
+
+export async function registerCitizen(
+  input: CitizenRegistrationInput
+): Promise<ApiResponse<{ user: User; accessToken: string; refreshToken: string }>> {
+  const res = await apiFetch<{ user: User; accessToken: string; refreshToken: string }>('/api/v1/auth/register', {
+    method: 'POST',
+    body: JSON.stringify(input)
   });
 
   if (res.success && res.data) {
