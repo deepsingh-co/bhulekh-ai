@@ -8,6 +8,25 @@ import { UserRole } from '../src/types';
 const JWT_SECRET = process.env.JWT_SECRET || 'bhulekh_gov_jwt_secret_key_2026_district_collectorate';
 const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'bhulekh_gov_refresh_secret_2026_super_secure';
 
+// Authentication entry points must stay reachable even when the browser is
+// holding an expired or invalid token from an earlier session. Otherwise a
+// stale Authorization header blocks a valid sign-in before it reaches the
+// login handler.
+const PUBLIC_AUTH_PATHS = new Set([
+  '/api/v1/auth/login',
+  '/api/v1/auth/register',
+  '/api/v1/auth/refresh',
+  '/api/v1/auth/forgot-password',
+  '/api/v1/auth/reset-password',
+  '/api/v1/auth/otp/send',
+  '/api/v1/auth/otp/verify'
+]);
+
+function isPublicAuthRequest(req: Request): boolean {
+  const pathname = (req.path || '').replace(/\/+$/, '');
+  return PUBLIC_AUTH_PATHS.has(pathname);
+}
+
 export interface AuthenticatedRequest extends Request {
   user?: UserEntity;
   sessionToken?: string;
@@ -67,6 +86,10 @@ export function createSession(
 }
 
 export function authenticateToken(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  if (isPublicAuthRequest(req)) {
+    return next();
+  }
+
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.substring(7) : null;
 

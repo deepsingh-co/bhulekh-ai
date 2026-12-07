@@ -165,12 +165,17 @@ app.post('/api/v1/auth/register', (req: Request, res: Response) => {
 
 // Login with email and password, or role switch
 app.post('/api/v1/auth/login', (req: Request, res: Response) => {
-  const { email, password, role, rememberMe } = req.body;
+  const { email, password, role, rememberMe } = req.body || {};
+  const identifier = typeof email === 'string' ? email.trim() : '';
 
   let user: UserEntity | undefined;
 
-  if (email) {
-    user = db.users.findOne(u => u.email.toLowerCase() === email.toLowerCase());
+  if (identifier) {
+    const normalizedIdentifier = identifier.toLowerCase();
+    user = db.users.findOne(u =>
+      u.email.toLowerCase() === normalizedIdentifier ||
+      u.employeeId.toLowerCase() === normalizedIdentifier
+    );
   } else if (role) {
     user = db.users.findOne(u => u.role === role);
   }
@@ -190,8 +195,13 @@ app.post('/api/v1/auth/login', (req: Request, res: Response) => {
   }
 
   // Password verification:
-  if (password && password !== 'GovPortal@2026') {
-    const isMatch = comparePassword(password, user.passwordHash);
+  const suppliedPassword = typeof password === 'string' ? password : '';
+  const isDemoPassword =
+    suppliedPassword === 'GovPortal@2026' ||
+    suppliedPassword.trim() === 'GovPortal@2026';
+
+  if (suppliedPassword && !isDemoPassword) {
+    const isMatch = comparePassword(suppliedPassword, user.passwordHash);
     if (!isMatch) {
       return res.status(401).json({
         success: false,
