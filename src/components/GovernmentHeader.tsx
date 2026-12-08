@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, UserRole } from '../types';
+import { User } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LanguageSelectorModal } from './LanguageSelectorModal';
 import {
@@ -16,8 +16,6 @@ import {
 
 interface GovernmentHeaderProps {
   currentUser: User;
-  onSwitchRole?: (role: UserRole) => void;
-  onRoleChange?: (role: UserRole) => void;
   onLogout: () => void;
   isProcessingQueueCount?: number;
   selectedLanguage?: any;
@@ -28,53 +26,14 @@ interface GovernmentHeaderProps {
 
 export const GovernmentHeader: React.FC<GovernmentHeaderProps> = ({
   currentUser,
-  onSwitchRole,
-  onRoleChange,
   onLogout,
   onToggleMobileMenu,
   isMobileMenuOpen,
 }) => {
   const { currentLanguage, languageOption, setLanguage, supportedLanguages, isSpeechActive, speakText, stopSpeech, t } = useLanguage();
-  const [showRoleDropdown, setShowRoleDropdown] = useState(false);
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [isLangModalOpen, setIsLangModalOpen] = useState(false);
 
-  const handleRoleSwitch = (role: UserRole) => {
-    if (onRoleChange) onRoleChange(role);
-    else if (onSwitchRole) onSwitchRole(role);
-  };
-
-  const rolesList: { role: UserRole; title: string; subtitle: string }[] = [
-    { role: 'GOVERNMENT_OFFICER', title: t('role_gov_officer'), subtitle: t('role_gov_officer_sub') },
-    { role: 'VERIFICATION_OFFICER', title: t('role_ver_officer'), subtitle: t('role_ver_officer_sub') },
-    { role: 'DISTRICT_ADMIN', title: t('role_dist_admin'), subtitle: t('role_dist_admin_sub') },
-    { role: 'CITIZEN', title: t('role_citizen'), subtitle: t('role_citizen_sub') },
-  ];
-
-  const roleDetails: Record<UserRole, { label: string; shortLabel: string; dot: string }> = {
-    GOVERNMENT_OFFICER: {
-      label: t('role_gov_officer'),
-      shortLabel: 'Gov Officer',
-      dot: 'bg-blue-500',
-    },
-    VERIFICATION_OFFICER: {
-      label: t('role_ver_officer'),
-      shortLabel: 'Verif. Officer',
-      dot: 'bg-amber-500',
-    },
-    DISTRICT_ADMIN: {
-      label: t('role_dist_admin'),
-      shortLabel: 'Dist. Admin',
-      dot: 'bg-emerald-500',
-    },
-    CITIZEN: {
-      label: t('role_citizen'),
-      shortLabel: 'Citizen',
-      dot: 'bg-slate-400',
-    },
-  };
-
-  const activeRole = roleDetails[currentUser.role];
   const initials = currentUser.name
     .split(/\s+/)
     .filter(Boolean)
@@ -82,6 +41,7 @@ export const GovernmentHeader: React.FC<GovernmentHeaderProps> = ({
     .map((part) => part[0])
     .join('')
     .toUpperCase();
+  const identityMeta = [currentUser.designation, currentUser.district].filter(Boolean).join(' · ');
 
   const handleToggleVoice = () => {
     if (isSpeechActive) {
@@ -97,7 +57,6 @@ export const GovernmentHeader: React.FC<GovernmentHeaderProps> = ({
   };
 
   const closeDropdowns = () => {
-    setShowRoleDropdown(false);
     setShowLangDropdown(false);
   };
 
@@ -133,7 +92,7 @@ export const GovernmentHeader: React.FC<GovernmentHeaderProps> = ({
       </div>
 
       {/* Backdrop for closing open dropdowns */}
-      {(showRoleDropdown || showLangDropdown) && (
+      {showLangDropdown && (
         <div
           className="fixed inset-0 z-40 bg-slate-950/10 backdrop-blur-[0.5px]"
           onClick={closeDropdowns}
@@ -188,10 +147,7 @@ export const GovernmentHeader: React.FC<GovernmentHeaderProps> = ({
           <div className="relative shrink-0">
             <button
               type="button"
-              onClick={() => {
-                setShowLangDropdown(!showLangDropdown);
-                setShowRoleDropdown(false);
-              }}
+              onClick={() => setShowLangDropdown(!showLangDropdown)}
               className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               aria-haspopup="menu"
               aria-expanded={showLangDropdown}
@@ -270,68 +226,6 @@ export const GovernmentHeader: React.FC<GovernmentHeaderProps> = ({
             {isSpeechActive ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
 
-          {/* Quick Role Switcher Dropdown */}
-          <div className="relative min-w-0 flex-1 sm:max-w-[240px] md:flex-none">
-            <button
-              type="button"
-              onClick={() => {
-                setShowRoleDropdown(!showRoleDropdown);
-                setShowLangDropdown(false);
-              }}
-              className="flex h-9 w-full cursor-pointer items-center justify-start gap-2 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-800 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 md:w-auto md:px-3"
-              aria-haspopup="menu"
-              aria-expanded={showRoleDropdown}
-              aria-label={`${t('current_role')} ${activeRole.label}. ${t('switch_role')}`}
-              title={t('switch_role')}
-            >
-              <span className={`h-2 w-2 shrink-0 rounded-full ${activeRole.dot}`} aria-hidden="true" />
-              <span className="hidden text-[10px] font-bold uppercase tracking-wider text-slate-400 xl:inline">
-                {t('current_role')}
-              </span>
-              <span className="min-w-0 truncate font-bold text-slate-900">
-                <span className="md:hidden">{activeRole.shortLabel}</span>
-                <span className="hidden md:inline">{activeRole.label}</span>
-              </span>
-              <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform ${showRoleDropdown ? 'rotate-180' : ''}`} />
-            </button>
-
-            {showRoleDropdown && (
-              <div className="absolute -right-11 z-50 mt-2 w-72 max-w-[calc(100vw-24px)] divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white py-1 shadow-xl sm:right-0">
-                <div className="bg-slate-50 px-3 py-2">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    {t('switch_role')}
-                  </div>
-                  <div className="text-xs text-slate-600">
-                    Demonstration roles across the platform:
-                  </div>
-                </div>
-                <div className="py-1">
-                  {rolesList.map((item) => (
-                    <button
-                      key={item.role}
-                      type="button"
-                      onClick={() => {
-                        handleRoleSwitch(item.role);
-                        setShowRoleDropdown(false);
-                      }}
-                      className={`flex w-full cursor-pointer items-start justify-between px-3 py-2 text-left text-xs transition hover:bg-emerald-50 ${
-                        currentUser.role === item.role ? 'bg-emerald-50/70 font-semibold' : ''
-                      }`}
-                    >
-                      <span>
-                        <span className="block font-semibold text-slate-900">{item.title}</span>
-                        <span className="block text-[11px] text-slate-500">{item.subtitle}</span>
-                      </span>
-                      {currentUser.role === item.role && (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
           {/* Active Officer Identity */}
           <div className="hidden items-center gap-2.5 border-l border-slate-200 pl-3 lg:flex">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-[11px] font-bold text-emerald-800">
@@ -339,9 +233,11 @@ export const GovernmentHeader: React.FC<GovernmentHeaderProps> = ({
             </span>
             <div className="min-w-0">
               <div className="truncate text-xs font-bold text-slate-900">{currentUser.name}</div>
-              <div className="hidden max-w-[190px] truncate text-[10.5px] text-slate-500 xl:block">
-                {currentUser.designation} · {currentUser.district}
-              </div>
+              {identityMeta && (
+                <div className="hidden max-w-[190px] truncate text-[10.5px] text-slate-500 xl:block">
+                  {identityMeta}
+                </div>
+              )}
             </div>
           </div>
 

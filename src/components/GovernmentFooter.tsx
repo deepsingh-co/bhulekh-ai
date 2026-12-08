@@ -32,6 +32,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
   onOpenLanguageModal,
 }) => {
   const { t, currentLanguage, languageOption } = useLanguage();
+  const isCitizen = currentUser?.role === 'CITIZEN';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -107,7 +108,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
 
       {/* 3. Main Footer Links Grid (Responsive 4-Columns) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-8 ${isCitizen ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {/* Column 1: Citizen Cadastral Services */}
           <div>
             <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-slate-800">
@@ -124,24 +125,28 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                   <span>Certified 7/12 & Khatauni Search</span>
                 </button>
               </li>
-              <li>
-                <button
-                  onClick={() => handleNav('gis_map')}
-                  className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
-                >
-                  <span className="text-emerald-500">›</span>
-                  <span>Cadastral GIS Map & Parcel Inspector</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleNav('semantic_search')}
-                  className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
-                >
-                  <span className="text-emerald-500">›</span>
-                  <span>Multilingual Natural Language Query</span>
-                </button>
-              </li>
+              {!isCitizen && (
+                <>
+                  <li>
+                    <button
+                      onClick={() => handleNav('gis_map')}
+                      className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
+                    >
+                      <span className="text-emerald-500">›</span>
+                      <span>Cadastral GIS Map & Parcel Inspector</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      onClick={() => handleNav('semantic_search')}
+                      className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
+                    >
+                      <span className="text-emerald-500">›</span>
+                      <span>Multilingual Natural Language Query</span>
+                    </button>
+                  </li>
+                </>
+              )}
               <li>
                 <button
                   onClick={onOpenQrVerify || (() => handleNav('citizen_portal'))}
@@ -166,8 +171,9 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
             </ul>
           </div>
 
-          {/* Column 2: Operations & AI Verification */}
-          <div>
+          {/* Column 2: Operations & AI Verification (officer workspaces only) */}
+          {!isCitizen && (
+            <div>
             <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-slate-800">
               <Cpu className="w-3.5 h-3.5 text-blue-400" />
               <span>AI Verification Grid</span>
@@ -219,7 +225,8 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 </button>
               </li>
             </ul>
-          </div>
+            </div>
+          )}
 
           {/* Column 3: National Portals & State Links */}
           <div>
@@ -298,24 +305,28 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
               <span>Governance & Security</span>
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li>
-                <button
-                  onClick={() => handleNav('audit_logs')}
-                  className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
-                >
-                  <span className="text-purple-400">›</span>
-                  <span>Immutable Audit Logs & Trail</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleNav('analytics')}
-                  className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
-                >
-                  <span className="text-purple-400">›</span>
-                  <span>District Modernization Analytics</span>
-                </button>
-              </li>
+              {!isCitizen && (
+                <>
+                  <li>
+                    <button
+                      onClick={() => handleNav('audit_logs')}
+                      className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
+                    >
+                      <span className="text-purple-400">›</span>
+                      <span>Immutable Audit Logs & Trail</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      onClick={() => handleNav('analytics')}
+                      className="hover:text-white transition flex items-center gap-1.5 text-left cursor-pointer"
+                    >
+                      <span className="text-purple-400">›</span>
+                      <span>District Modernization Analytics</span>
+                    </button>
+                  </li>
+                </>
+              )}
               <li>
                 <div className="flex items-center gap-1.5 text-slate-400">
                   <span className="text-purple-400">›</span>
