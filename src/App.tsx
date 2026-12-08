@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { User, UserRole, LandRecord, AuditLogEntry, NavigationTab } from './types';
+import { User, LandRecord, AuditLogEntry, NavigationTab } from './types';
 import { GovernmentHeader } from './components/GovernmentHeader';
 import { Sidebar } from './components/Sidebar';
 import { LandingPage } from './components/LandingPage';
@@ -43,7 +43,6 @@ import {
 import {
   getStoredUser,
   getStoredToken,
-  loginUser,
   logoutUser,
   getLandRecords,
   getAnalytics,
@@ -82,10 +81,11 @@ function BhulekhApp() {
   const [recordListDistrictFilter, setRecordListDistrictFilter] = useState<string>('All');
   const [isPublishingDirect, setIsPublishingDirect] = useState<string | null>(null);
 
-  // Switch to Citizen Role with active query pre-filled
-  const handleSwitchToCitizenSearch = async (surveyNumber: string) => {
+  // Open the public citizen search with an optional survey number pre-filled
+  const handleOpenCitizenSearch = (surveyNumber: string) => {
     setCitizenSearchQuery(surveyNumber);
-    await handleRoleChange('CITIZEN');
+    setActiveTab('citizen_portal');
+    setIsMobileMenuOpen(false);
   };
 
   // Direct Publish Action
@@ -155,28 +155,6 @@ function BhulekhApp() {
     }
   }, []);
 
-  // Authenticated Role switching
-  const handleRoleChange = async (newRole: UserRole) => {
-    const roleCredentials: Record<UserRole, { email: string }> = {
-      GOVERNMENT_OFFICER: { email: 'rajesh.sharma@bhulekh.gov.in' },
-      VERIFICATION_OFFICER: { email: 'sunita.kulkarni@bhulekh.gov.in' },
-      DISTRICT_ADMIN: { email: 'dm.nashik@maharashtra.gov.in' },
-      CITIZEN: { email: 'anurudh.singh@gmail.com' }
-    };
-
-    try {
-      const res = await loginUser(roleCredentials[newRole].email, undefined, newRole);
-      if (res.success && res.data) {
-        setCurrentUser(res.data.user);
-        setActiveTab(newRole === 'CITIZEN' ? 'citizen_portal' : 'dashboard');
-        setIsMobileMenuOpen(false);
-        fetchAllData();
-      }
-    } catch (err) {
-      console.error('Failed to change role session:', err);
-    }
-  };
-
   // Trigger OCR & AI Pipeline via backend service
   const handleProcessRecord = async (recordId: string) => {
     try {
@@ -237,59 +215,65 @@ function BhulekhApp() {
     return <LandingPage onNavigate={handlePublicNavigate} />;
   }
 
+  const isCitizen = currentUser.role === 'CITIZEN';
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col text-slate-900 font-sans">
       {/* 1. Official Government Header Bar */}
       <GovernmentHeader
         currentUser={currentUser}
-        onRoleChange={handleRoleChange}
         onLogout={handleLogout}
         selectedLanguage={selectedLanguage}
         onLanguageChange={setSelectedLanguage}
-        onToggleMobileMenu={() => setIsMobileMenuOpen(prev => !prev)}
-        isMobileMenuOpen={isMobileMenuOpen}
+        onToggleMobileMenu={isCitizen ? undefined : () => setIsMobileMenuOpen(prev => !prev)}
+        isMobileMenuOpen={isCitizen ? false : isMobileMenuOpen}
       />
 
       {/* 2. Main Content Area */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Three-Tree Sidebar Navigation */}
-        <Sidebar
-          currentUser={currentUser}
-          activeTab={activeTab}
-          onTabSelect={(tab) => {
-            setActiveTab(tab);
-            setIsMobileMenuOpen(false);
-          }}
-          unreadVerificationsCount={
-            records.filter(r => r.status === 'Pending Verification').length
-          }
-          isOpenOnMobile={isMobileMenuOpen}
-          onCloseMobile={() => setIsMobileMenuOpen(false)}
-        />
+        {/* Three-Tree Sidebar Navigation (officer workspaces only) */}
+        {!isCitizen && (
+          <Sidebar
+            currentUser={currentUser}
+            activeTab={activeTab}
+            onTabSelect={(tab) => {
+              setActiveTab(tab);
+              setIsMobileMenuOpen(false);
+            }}
+            unreadVerificationsCount={
+              records.filter(r => r.status === 'Pending Verification').length
+            }
+            isOpenOnMobile={isMobileMenuOpen}
+            onCloseMobile={() => setIsMobileMenuOpen(false)}
+          />
+        )}
 
         {/* Main Dashboard Workspace */}
         <main className="flex-1 overflow-y-auto flex flex-col justify-between">
           <div className="p-3 sm:p-6 lg:p-8 space-y-6 flex-1">
             {/* Citizen Search Portal View */}
-            {(activeTab === 'citizen_portal' || (currentUser.role === 'CITIZEN' && activeTab === 'dashboard')) && (
+            {(isCitizen || activeTab === 'citizen_portal') && (
               <CitizenPortal
                 records={records}
                 initialSearchQuery={citizenSearchQuery}
                 onSelectRecord={(r) => setSelectedRecordForDetail(r)}
                 onOpenQrModal={(r) => setSelectedRecordForQr(r)}
                 onDownloadPdf={(r) => setSelectedRecordForExtract(r)}
-                onNavigateTab={(tab, focusRecord) => {
+                onNavigateTab={isCitizen ? undefined : (tab, focusRecord) => {
                   if (focusRecord) setSelectedRecordForGis(focusRecord);
                   setActiveTab(tab);
                   setIsMobileMenuOpen(false);
                 }}
-                onViewOnGisMap={(record) => {
+                onViewOnGisMap={isCitizen ? undefined : (record) => {
                   setSelectedRecordForGis(record);
                   setActiveTab('gis_map');
                   setIsMobileMenuOpen(false);
                 }}
               />
             )}
+
+            {!isCitizen && (
+              <>
             {/* View Switching based on activeTab */}
             {activeTab === 'dashboard' && currentUser.role === 'GOVERNMENT_OFFICER' && (
               <GovOfficerDashboard
@@ -332,7 +316,7 @@ function BhulekhApp() {
                 onProcessRecord={handleProcessRecord}
                 onSelectRecord={(r) => setSelectedRecordForDetail(r)}
                 onNavigateTab={setActiveTab}
-                onSwitchToCitizenSearch={handleSwitchToCitizenSearch}
+                onSwitchToCitizenSearch={handleOpenCitizenSearch}
               />
             )}
 
@@ -368,7 +352,7 @@ function BhulekhApp() {
 
                   <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
                     <button
-                      onClick={() => handleSwitchToCitizenSearch('')}
+                      onClick={() => handleOpenCitizenSearch('')}
                       className="flex-1 sm:flex-initial px-3.5 py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-md transition shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -526,9 +510,9 @@ function BhulekhApp() {
 
                                 {(r.status === 'Published' || r.status === 'Verified') && (
                                   <button
-                                    onClick={() => handleSwitchToCitizenSearch(r.surveyNumber)}
+                                    onClick={() => handleOpenCitizenSearch(r.surveyNumber)}
                                     className="px-2.5 py-1 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded transition inline-flex items-center gap-1 cursor-pointer"
-                                    title="Switch to Citizen Portal and search this record"
+                                    title="Open the public Citizen Portal and search this record"
                                   >
                                     <ExternalLink className="w-3 h-3" />
                                     Citizen Search
@@ -729,6 +713,8 @@ function BhulekhApp() {
                   </div>
                 </div>
               </div>
+            )}
+              </>
             )}
           </div>
 

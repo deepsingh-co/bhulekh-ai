@@ -9,7 +9,6 @@ import {
   BarChart3,
   Users,
   Search,
-  HelpCircle,
   FileSignature,
   Database,
   History,
@@ -215,32 +214,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {
             id: 'branch_1',
             branchNumber: '01',
-            title: 'Public Land Services',
+            title: 'Citizen Portal',
             icon: Search,
             items: [
               { id: 'citizen_portal', label: t('tab_citizen_portal'), icon: Search, badge: 'Public' },
-              { id: 'gis_map', label: t('tab_gis_map'), icon: MapPin },
-              { id: 'records_list', label: 'Certified Registry', icon: Database },
-            ],
-          },
-          {
-            id: 'branch_2',
-            branchNumber: '02',
-            title: 'AI Assisted Search',
-            icon: Sparkles,
-            items: [
-              { id: 'semantic_search', label: t('tab_semantic_search'), icon: Search },
-              { id: 'processing_status', label: 'Live OCR Ingestion', icon: Cpu },
-            ],
-          },
-          {
-            id: 'branch_3',
-            branchNumber: '03',
-            title: 'Support & Portals',
-            icon: HelpCircle,
-            items: [
-              { id: 'integrations', label: 'State Portals & APIs', icon: Boxes },
-              { id: 'help', label: t('tab_help'), icon: HelpCircle },
             ],
           },
         ];

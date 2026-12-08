@@ -81,6 +81,8 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
       onViewOnGisMap(record);
     } else if (onNavigateTab) {
       onNavigateTab('gis_map', record);
+    } else {
+      setPortalViewMode('cadastral_map');
     }
   };
 
@@ -365,7 +367,10 @@ export const CitizenPortal: React.FC<CitizenPortalProps> = ({
                 </button>
               )}
               <button
-                onClick={() => onNavigateTab && onNavigateTab('gis_map')}
+                onClick={() => {
+                  if (onNavigateTab) onNavigateTab('gis_map');
+                  else setPortalViewMode('cadastral_map');
+                }}
                 className="flex-1 py-1.5 px-2 text-xs font-bold text-white bg-[#166534] hover:bg-[#14532d] rounded-md transition flex items-center justify-center gap-1 shadow-2xs"
                 title="View active filtered results on the GIS Cadastral Map"
               >
