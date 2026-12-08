@@ -43,35 +43,37 @@ export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner / Officer Welcome */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5 md:flex-row md:items-center">
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
+            <span className="h-2.5 w-2.5 rounded-full bg-blue-600"></span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-800 sm:text-xs">
               Government Officer Workstation
             </span>
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-            Welcome, {officerName} ({officerDesignation})
+          <h2 className="mt-1.5 text-lg font-bold leading-tight text-slate-900 sm:text-xl">
+            Welcome, {officerName} <span className="font-semibold text-slate-600">({officerDesignation})</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="mt-1 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
             Jurisdiction: <span className="font-semibold text-slate-700">{districtName} District</span> • Revenue Department, Government of Maharashtra
           </p>
         </div>
 
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 w-full md:w-auto">
+        <div className="grid w-full shrink-0 grid-cols-1 gap-2 min-[480px]:grid-cols-2 md:flex md:w-auto md:items-center md:gap-2.5">
           <button
+            type="button"
             onClick={() => onNavigateTab('processing_status')}
-            className="flex-1 sm:flex-initial px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md border border-slate-300 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
           >
-            <Cpu className="w-4 h-4 text-slate-600" />
+            <Cpu className="h-4 w-4 shrink-0 text-slate-600" />
             Track AI Processing ({processingQueue})
           </button>
           <button
+            type="button"
             onClick={handleUploadClick}
-            className="flex-1 sm:flex-initial px-4 py-2 text-xs font-bold text-white bg-[#166534] hover:bg-[#14532d] rounded-md shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#166534] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#14532d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
           >
-            <UploadCloud className="w-4 h-4" />
+            <UploadCloud className="h-4 w-4 shrink-0" />
             Upload New Land Record
           </button>
         </div>
