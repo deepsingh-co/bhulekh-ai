@@ -46,7 +46,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
   };
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 mt-auto shrink-0 select-none">
+    <footer className="mt-auto shrink-0 select-none border-t border-white/10 bg-forest-deep text-emerald-50/60">
       {/* 1. Official Government of India Tricolor Ribbon */}
       <div className="h-1.5 w-full flex">
         <div className="h-full w-1/3 bg-[#FF9933]"></div>
@@ -55,20 +55,20 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
       </div>
 
       {/* 2. Top Banner: Ministry & National Identity */}
-      <div className="bg-slate-900/90 border-b border-slate-800/80 px-4 sm:px-6 lg:px-8 py-5">
+      <div className="border-b border-white/10 bg-white/[0.03] px-4 py-5 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-lg bg-[#166534] text-white flex items-center justify-center font-bold shadow-md shrink-0 border border-emerald-500/30">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#1c5c3f] to-[#0a2a1d] font-bold text-white shadow-md">
               <Building2 className="w-6 h-6 text-amber-300" />
             </div>
             <div>
-              <div className="text-white font-bold text-base sm:text-lg tracking-tight flex items-center gap-2">
+              <div className="flex items-center gap-2 font-display text-base font-bold tracking-tight text-white sm:text-lg">
                 <span>{t('platform_name')}</span>
-                <span className="bg-emerald-950 text-emerald-300 text-[10px] uppercase tracking-wider font-mono font-bold px-2 py-0.5 rounded border border-emerald-700/50">
+                <span className="rounded border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   DILRMP Certified
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="mt-0.5 text-xs text-emerald-50/45">
                 Department of Land Resources • Ministry of Rural Development, Government of India
               </p>
             </div>
@@ -76,29 +76,29 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
 
           {/* Contact & Support Hotline Badge */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800/80 border border-slate-700/70 rounded-lg text-xs">
-              <Phone className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs">
+              <Phone className="w-3.5 h-3.5 text-amber-300" />
               <div>
-                <span className="text-[10px] text-slate-400 block leading-tight">National Toll-Free Helpline</span>
-                <span className="font-mono font-bold text-slate-100">1800-11-2026</span>
+                <span className="block text-[10px] leading-tight text-emerald-50/40">National Toll-Free Helpline</span>
+                <span className="font-mono font-bold text-white">1800-11-2026</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800/80 border border-slate-700/70 rounded-lg text-xs">
-              <Mail className="w-3.5 h-3.5 text-blue-400" />
+            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs">
+              <Mail className="w-3.5 h-3.5 text-amber-300" />
               <div>
-                <span className="text-[10px] text-slate-400 block leading-tight">Revenue Grievance Email</span>
-                <span className="font-mono text-slate-200">helpdesk-bhulekh@nic.in</span>
+                <span className="block text-[10px] leading-tight text-emerald-50/40">Revenue Grievance Email</span>
+                <span className="font-mono text-emerald-50/80">helpdesk-bhulekh@nic.in</span>
               </div>
             </div>
 
             {onOpenLanguageModal && (
               <button
                 onClick={onOpenLanguageModal}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-emerald-50/80 transition hover:bg-white/10 hover:text-white"
                 title="Change Portal Language"
               >
-                <Globe2 className="w-3.5 h-3.5 text-amber-400" />
+                <Globe2 className="w-3.5 h-3.5 text-amber-300" />
                 <span>{languageOption.name}</span>
               </button>
             )}
@@ -111,11 +111,11 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
         <div className={`grid grid-cols-1 sm:grid-cols-2 gap-8 ${isCitizen ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {/* Column 1: Citizen Cadastral Services */}
           <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-slate-800">
+            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-white/10">
               <Search className="w-3.5 h-3.5 text-emerald-400" />
               <span>Citizen Cadastral Services</span>
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-emerald-50/55">
               <li>
                 <button
                   onClick={() => handleNav('citizen_portal')}
@@ -165,7 +165,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 >
                   <span className="text-emerald-500">›</span>
                   <span>CPGRAMS Public Grievances</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                  <ExternalLink className="w-3 h-3 text-emerald-50/30" />
                 </a>
               </li>
             </ul>
@@ -174,11 +174,11 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
           {/* Column 2: Operations & AI Verification (officer workspaces only) */}
           {!isCitizen && (
             <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-slate-800">
+            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-white/10">
               <Cpu className="w-3.5 h-3.5 text-blue-400" />
               <span>AI Verification Grid</span>
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-emerald-50/55">
               <li>
                 <button
                   onClick={() => handleNav('upload_record')}
@@ -230,11 +230,11 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
 
           {/* Column 3: National Portals & State Links */}
           <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-slate-800">
+            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-white/10">
               <Layers className="w-3.5 h-3.5 text-amber-400" />
               <span>National Portals</span>
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-emerald-50/55">
               <li>
                 <a
                   href="https://www.india.gov.in"
@@ -244,7 +244,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 >
                   <span className="text-amber-400">›</span>
                   <span>National Portal of India</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                  <ExternalLink className="w-3 h-3 text-emerald-50/30" />
                 </a>
               </li>
               <li>
@@ -256,7 +256,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 >
                   <span className="text-amber-400">›</span>
                   <span>Digital India Programme</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                  <ExternalLink className="w-3 h-3 text-emerald-50/30" />
                 </a>
               </li>
               <li>
@@ -268,7 +268,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 >
                   <span className="text-amber-400">›</span>
                   <span>Dept of Land Resources (DoLR)</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                  <ExternalLink className="w-3 h-3 text-emerald-50/30" />
                 </a>
               </li>
               <li>
@@ -280,7 +280,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 >
                   <span className="text-amber-400">›</span>
                   <span>BhuNaksha Cadastral Geoportal</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                  <ExternalLink className="w-3 h-3 text-emerald-50/30" />
                 </a>
               </li>
               <li>
@@ -292,7 +292,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 >
                   <span className="text-amber-400">›</span>
                   <span>National Informatics Centre (NIC)</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                  <ExternalLink className="w-3 h-3 text-emerald-50/30" />
                 </a>
               </li>
             </ul>
@@ -300,11 +300,11 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
 
           {/* Column 4: Compliance, Security & Audit */}
           <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-slate-800">
+            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-2 border-b border-white/10">
               <ShieldCheck className="w-3.5 h-3.5 text-purple-400" />
               <span>Governance & Security</span>
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-emerald-50/55">
               {!isCitizen && (
                 <>
                   <li>
@@ -328,13 +328,13 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
                 </>
               )}
               <li>
-                <div className="flex items-center gap-1.5 text-slate-400">
+                <div className="flex items-center gap-1.5 text-emerald-50/55">
                   <span className="text-purple-400">›</span>
                   <span>GIGW 3.0 Web Accessibility</span>
                 </div>
               </li>
               <li>
-                <div className="flex items-center gap-1.5 text-slate-400">
+                <div className="flex items-center gap-1.5 text-emerald-50/55">
                   <span className="text-purple-400">›</span>
                   <span>Data Protection & Privacy Act, 2023</span>
                 </div>
@@ -350,18 +350,18 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
         </div>
 
         {/* Security & Standard Badges */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-400">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md">
-              <Award className="w-3.5 h-3.5 text-amber-400" />
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-emerald-50/50">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1">
+              <Award className="w-3.5 h-3.5 text-amber-300" />
               <span>Smart India Hackathon 2026</span>
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md">
-              <FileCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1">
+              <FileCheck className="w-3.5 h-3.5 text-emerald-300" />
               <span>NIC Cyber Security Audited</span>
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md">
-              <Lock className="w-3.5 h-3.5 text-blue-400" />
+            <span className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1">
+              <Lock className="w-3.5 h-3.5 text-amber-300" />
               <span>ISO 27001 Certified Standards</span>
             </span>
           </div>
@@ -369,7 +369,7 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
           {/* Back to Top Button */}
           <button
             onClick={scrollToTop}
-            className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-xs"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-emerald-50/80 shadow-sm transition hover:bg-white/10 hover:text-white"
             aria-label="Back to top of page"
           >
             <span>Back to Top</span>
@@ -379,16 +379,16 @@ export const GovernmentFooter: React.FC<GovernmentFooterProps> = ({
       </div>
 
       {/* 4. Bottom Legal & Copyright Bar */}
-      <div className="bg-black/80 border-t border-slate-900 px-4 sm:px-6 lg:px-8 py-4 text-[11px] text-slate-400">
+      <div className="border-t border-white/10 bg-black/30 px-4 py-4 text-[11px] text-emerald-50/40 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
           <div>
             <span>© 2026 Department of Land Resources, Ministry of Rural Development, Government of India.</span>
-            <span className="hidden md:inline ml-2 text-slate-600">|</span>
-            <span className="block md:inline md:ml-2 text-slate-400">
+            <span className="hidden md:inline ml-2 text-white/20">|</span>
+            <span className="block md:inline md:ml-2 text-emerald-50/40">
               Designed & Hosted by National Informatics Centre (NIC)
             </span>
           </div>
-          <div className="text-[10px] text-slate-400 font-mono">
+          <div className="font-mono text-[10px] text-emerald-50/35">
             Platform Version 2.8.4-SIH • Live Cloud Sync
           </div>
         </div>

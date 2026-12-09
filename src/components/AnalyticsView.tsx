@@ -50,7 +50,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="paper-card p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
@@ -86,37 +86,37 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
 
       {/* 6 Key Performance Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-4 rounded-2xl">
           <span className="text-xs font-semibold text-slate-500">Total Scanned Ingested</span>
           <div className="text-2xl font-bold text-slate-900 mt-1">{analytics?.totalRecords || records.length}</div>
           <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">+24 this week</div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-4 rounded-2xl">
           <span className="text-xs font-semibold text-slate-500">Legally Published</span>
           <div className="text-2xl font-bold text-emerald-700 mt-1">{analytics?.approvedCount || 4}</div>
           <div className="text-[10px] text-slate-400 mt-0.5">Available on Portal</div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-4 rounded-2xl">
           <span className="text-xs font-semibold text-slate-500">Verification Queue</span>
           <div className="text-2xl font-bold text-amber-700 mt-1">{analytics?.pendingCount || 2}</div>
           <div className="text-[10px] text-slate-400 mt-0.5">Officer scrutiny</div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-4 rounded-2xl">
           <span className="text-xs font-semibold text-slate-500">OCR Recognition Acc.</span>
           <div className="text-2xl font-bold text-blue-700 mt-1">94.6%</div>
           <div className="text-[10px] text-slate-400 mt-0.5">Sarvam Devanagari</div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-4 rounded-2xl">
           <span className="text-xs font-semibold text-slate-500">Avg Overall Conf.</span>
           <div className="text-2xl font-bold text-emerald-700 mt-1">{analytics?.averageConfidence || 92.4}%</div>
           <div className="text-[10px] text-slate-400 mt-0.5">&gt;95% threshold target</div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-4 rounded-2xl">
           <span className="text-xs font-semibold text-slate-500">Dispute Risk Rate</span>
           <div className="text-2xl font-bold text-red-700 mt-1">4.2%</div>
           <div className="text-[10px] text-red-600 font-semibold mt-0.5">Overlapping geometry</div>
@@ -126,7 +126,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       {/* Main Charts & Benchmarks Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Monthly Trend */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-5 rounded-2xl">
           <div className="flex justify-between items-center mb-4">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
@@ -180,7 +180,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
         </div>
 
         {/* Officer Productivity Table */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card p-5 rounded-2xl">
           <div className="flex justify-between items-center mb-3">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">

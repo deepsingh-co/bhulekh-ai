@@ -257,39 +257,39 @@ export const ProcessingStatusView: React.FC<ProcessingStatusViewProps> = ({
       {/* =========================================================================
           TOP COMMAND BAR: Operational Header & Quick Controls
           ========================================================================= */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+      <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5 sm:p-6 lg:flex-row lg:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></span>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
-              Government Officer Verification Workspace • Real Document OCR & Processing Status
+            <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-800">
+              Government Officer Verification Workspace · Real Document OCR & Processing Status
             </span>
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-1 flex flex-wrap items-center gap-2">
+          <h2 className="mt-1.5 flex flex-wrap items-center gap-2 font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
             <span>Land Deed Processing & Verification Status</span>
-            <span className="text-xs font-normal px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono">
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800">
               Live Ingestion Active
             </span>
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5 max-w-3xl">
+          <p className="mt-1 max-w-3xl text-xs leading-relaxed text-slate-500">
             Inspect the original uploaded document preview side-by-side with Sarvam Multimodal Vision OCR extraction, cadastral entity normalization, and confidence decision routing.
           </p>
         </div>
 
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:flex-nowrap lg:w-auto">
           <button
             onClick={() => onNavigateTab('upload_record')}
-            className="flex-1 sm:flex-initial px-3.5 py-2 text-xs font-bold text-white bg-[#166534] hover:bg-[#14532d] rounded-md transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-forest px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-emerald-950/20 transition hover:bg-[#0d3323] sm:flex-initial"
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="h-3.5 w-3.5 text-amber-300" />
             + Upload Document
           </button>
 
           <button
             onClick={() => onSelectRecord(selectedRecord)}
-            className="flex-1 sm:flex-initial px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-md transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-canvas sm:flex-initial"
           >
-            <FileSearch className="w-3.5 h-3.5 text-slate-500" />
+            <FileSearch className="h-3.5 w-3.5 text-slate-500" />
             Full Record Ledger
           </button>
         </div>

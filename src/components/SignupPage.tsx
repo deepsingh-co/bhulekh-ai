@@ -155,14 +155,14 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
           <div className="mt-5 grid items-start gap-8 min-[900px]:grid-cols-[0.95fr_1.05fr] min-[900px]:gap-10 lg:gap-14">
             {/* Context panel */}
             <div className="animate-landing-up">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
                 <UserPlus className="h-3.5 w-3.5 text-emerald-600" />
                 Citizen registration
               </span>
 
-              <h1 className="mt-4 text-3xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-4xl">
+              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.06] tracking-[-0.03em] text-slate-950 sm:text-[2.6rem]">
                 Create your
-                <span className="mt-1 block bg-gradient-to-r from-[#166534] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
+                <span className="mt-1 block bg-gradient-to-r from-[#14532d] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
                   land records account.
                 </span>
               </h1>
@@ -177,7 +177,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                   return (
                     <li
                       key={benefit.title}
-                      className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-3 shadow-sm backdrop-blur"
+                      className="flex items-start gap-3 rounded-xl border border-line bg-paper/70 p-3 shadow-sm backdrop-blur"
                     >
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                         <Icon className="h-4 w-4" />
@@ -219,7 +219,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                   aria-hidden="true"
                   className="absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-emerald-900/10 via-emerald-600/5 to-amber-500/10 blur-2xl"
                 />
-                <div className="relative overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_24px_80px_-28px_rgba(6,78,59,0.45)] ring-1 ring-slate-900/5">
+                <div className="relative overflow-hidden rounded-3xl border border-line bg-paper shadow-[0_24px_80px_-28px_rgba(9,39,25,0.5)] ring-1 ring-slate-900/5">
                   <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-amber-300 to-[#138808]" />
 
                   <div className="p-5 sm:p-7">
@@ -229,7 +229,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                           <UserRound className="h-4 w-4" />
                           Citizen account
                         </div>
-                        <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">Create account</h2>
+                        <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-950">Create account</h2>
                         <p className="mt-0.5 text-[11px] text-slate-500">
                           It takes less than a minute. No Aadhaar required for this demo.
                         </p>
@@ -265,7 +265,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                             value={fullName}
                             onChange={(e) => setFullName(e.target.value)}
                             placeholder="As printed on your land record"
-                            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                            className="w-full rounded-lg border border-line bg-canvas/60 py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                           />
                         </div>
                       </div>
@@ -285,7 +285,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="you@example.com"
-                              className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                              className="w-full rounded-lg border border-line bg-canvas/60 py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                             />
                           </div>
                         </div>
@@ -304,7 +304,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
                               placeholder="+91 98765 43210"
-                              className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                              className="w-full rounded-lg border border-line bg-canvas/60 py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                             />
                           </div>
                         </div>
@@ -322,7 +322,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                               required
                               value={stateName}
                               onChange={(e) => handleStateChange(e.target.value)}
-                              className="w-full cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-8 text-xs font-medium text-slate-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                              className="w-full cursor-pointer appearance-none rounded-lg border border-line bg-canvas/60 py-2.5 pl-9 pr-8 text-xs font-medium text-slate-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                             >
                               {STATES.map((state) => (
                                 <option key={state} value={state}>
@@ -344,7 +344,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                               required
                               value={district}
                               onChange={(e) => setDistrict(e.target.value)}
-                              className="w-full cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-8 text-xs font-medium text-slate-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                              className="w-full cursor-pointer appearance-none rounded-lg border border-line bg-canvas/60 py-2.5 pl-9 pr-8 text-xs font-medium text-slate-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                             >
                               {districts.length === 0 && <option value="">Select a district</option>}
                               {districts.map((item) => (
@@ -371,7 +371,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Create a strong password"
-                            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-10 font-mono text-xs text-slate-900 transition placeholder:font-sans focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                            className="w-full rounded-lg border border-line bg-canvas/60 py-2.5 pl-9 pr-10 font-mono text-xs text-slate-900 transition placeholder:font-sans focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                           />
                           <button
                             type="button"
@@ -416,7 +416,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             placeholder="Re-enter your password"
-                            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 font-mono text-xs text-slate-900 transition placeholder:font-sans focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                            className="w-full rounded-lg border border-line bg-canvas/60 py-2.5 pl-9 pr-3 font-mono text-xs text-slate-900 transition placeholder:font-sans focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                           />
                         </div>
                         {confirmPassword && password !== confirmPassword && (
@@ -424,7 +424,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({ onSignupSuccess, onNavig
                         )}
                       </div>
 
-                      <label className="flex cursor-pointer select-none items-start gap-2 rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 text-[10.5px] leading-relaxed text-slate-600">
+                      <label className="flex cursor-pointer select-none items-start gap-2 rounded-lg border border-line bg-canvas/70 p-2.5 text-[10.5px] leading-relaxed text-slate-600">
                         <input
                           type="checkbox"
                           checked={acceptedTerms}

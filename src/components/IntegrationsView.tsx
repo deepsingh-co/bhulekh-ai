@@ -125,7 +125,7 @@ ECOURTS_API_KEY=""`;
   return (
     <div className="space-y-5">
       {/* Header Banner */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between md:items-center gap-4">
+      <div className="paper-card p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row justify-between md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
@@ -164,7 +164,7 @@ ECOURTS_API_KEY=""`;
 
       {/* Summary KPI Badges */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="paper-card rounded-2xl p-4">
           <div className="text-[11px] font-bold uppercase text-slate-400">Total Integrated Modules</div>
           <div className="text-2xl font-black text-slate-900 mt-1">{stats.total || 8}</div>
           <div className="text-[11px] text-slate-500 mt-0.5">All DILRMP pillars covered</div>
@@ -203,7 +203,7 @@ ECOURTS_API_KEY=""`;
         {modules.map((m) => (
           <div
             key={m.id}
-            className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between hover:border-slate-300 transition"
+            className="paper-card p-5 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -279,7 +279,7 @@ ECOURTS_API_KEY=""`;
       </div>
 
       {/* Implementation Guidance & Architecture Checklist */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+      <div className="paper-card p-5 rounded-2xl space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
             <FileCode2 className="w-5 h-5 text-slate-700" />

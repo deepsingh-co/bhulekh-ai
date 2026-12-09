@@ -15,16 +15,16 @@ export const RegionalLanguageBar: React.FC<RegionalLanguageBarProps> = ({
 
   return (
     <div
-      className={`w-full px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b text-xs transition ${
+      className={`my-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs transition ${
         variant === 'dark'
-          ? 'bg-slate-900 text-slate-300 border-slate-800'
+          ? 'border-white/10 bg-forest-deep text-emerald-50/70'
           : variant === 'card'
-          ? 'bg-emerald-50/70 text-emerald-950 border-emerald-200/80 rounded-lg my-3'
-          : 'bg-slate-100/80 text-slate-700 border-slate-200'
+          ? 'border-line bg-paper text-slate-700 shadow-sm'
+          : 'border-line bg-canvas text-slate-700'
       }`}
     >
-      <div className="flex items-center gap-2 font-medium shrink-0">
-        <Globe className="w-3.5 h-3.5 text-emerald-600" />
+      <div className="flex shrink-0 items-center gap-2 font-medium">
+        <Globe className="h-3.5 w-3.5 text-emerald-600" />
         <span>{t('regional_lang_bar')}</span>
       </div>
 
@@ -35,10 +35,10 @@ export const RegionalLanguageBar: React.FC<RegionalLanguageBarProps> = ({
             <button
               key={lang.code}
               onClick={() => setLanguage(lang.code)}
-              className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition whitespace-nowrap flex items-center gap-1 ${
+              className={`flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-medium transition ${
                 isActive
-                  ? 'bg-emerald-700 text-white font-bold shadow-2xs'
-                  : 'hover:bg-white hover:text-emerald-900 text-slate-700'
+                  ? 'bg-forest font-bold text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-canvas hover:text-emerald-900'
               }`}
               title={`${lang.name} (${lang.region})`}
             >
@@ -50,9 +50,9 @@ export const RegionalLanguageBar: React.FC<RegionalLanguageBarProps> = ({
         {onOpenLanguageModal && (
           <button
             onClick={onOpenLanguageModal}
-            className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 underline ml-1 flex items-center gap-0.5"
+            className="ml-1 flex cursor-pointer items-center gap-0.5 text-[11px] font-semibold text-emerald-700 underline transition hover:text-emerald-900"
           >
-            <Sparkles className="w-3 h-3" />
+            <Sparkles className="h-3 w-3" />
             More...
           </button>
         )}

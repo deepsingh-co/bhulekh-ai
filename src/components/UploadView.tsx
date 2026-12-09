@@ -561,24 +561,24 @@ export const UploadView: React.FC<UploadViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+      <div className="paper-card rounded-2xl p-5 sm:p-6">
+        <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 mb-1">
-              <Sparkles className="w-4 h-4 text-emerald-600" />
+            <div className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800">
+              <Sparkles className="h-4 w-4 text-emerald-600" />
               <span>{t('tab_upload_record')} — Real Document Multimodal OCR Pipeline</span>
             </div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+            <h2 className="font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
               Ingest Physical Land Deed (Photos, Scans & PDFs)
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5 max-w-2xl">
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
               Upload real deed photos, camera captures, or multi-page PDFs. The Gemini 3.8 Flash Vision model extracts real data directly from the document.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold rounded-md">
-              <Languages className="w-3.5 h-3.5 text-blue-600" />
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-[11px] font-semibold text-blue-800">
+              <Languages className="h-3.5 w-3.5 text-blue-600" />
               Real Multimodal Vision (No Simulation)
             </span>
           </div>
@@ -586,40 +586,40 @@ export const UploadView: React.FC<UploadViewProps> = ({
       </div>
 
       {/* Preset Quick Loader Buttons */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-        <div className="flex items-center justify-between mb-2.5">
-          <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-            Quick Real Scanned Specimen Deeds (Multi-State Cadastral Records):
+      <div className="paper-card rounded-2xl p-4">
+        <div className="mb-2.5 flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
+          <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-600">
+            Quick Real Scanned Specimen Deeds (Multi-State Cadastral Records)
           </span>
           <span className="text-[11px] text-slate-500">
             Click to load authentic base64 scanned deeds with stamps & tables
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-4">
           {presets.map((preset, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => applyPreset(preset)}
-              className={`text-left p-3 rounded-lg border transition text-xs group ${
+              className={`group rounded-xl border p-3 text-left text-xs transition ${
                 selectedFile?.name === preset.file
-                  ? 'border-[#166534] bg-emerald-50/70 shadow-xs'
-                  : 'border-slate-200 hover:border-[#166534] hover:bg-emerald-50/30'
+                  ? 'border-emerald-300 bg-emerald-50/70 shadow-sm'
+                  : 'border-line bg-canvas/50 hover:border-emerald-200 hover:bg-emerald-50/30'
               }`}
             >
-              <div className="font-bold text-slate-900 group-hover:text-[#166534] flex items-center justify-between">
+              <div className="flex items-center justify-between font-bold text-slate-900 group-hover:text-emerald-900">
                 <span>{preset.title.split('(')[0]}</span>
                 {selectedFile?.name === preset.file && (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
                 )}
               </div>
-              <div className="text-[11px] text-slate-500 mt-1">
-                Survey: <span className="font-mono text-slate-700">{preset.survey}</span> • {preset.district}
+              <div className="mt-1 text-[11px] text-slate-500">
+                Survey: <span className="font-mono text-slate-700">{preset.survey}</span> · {preset.district}
               </div>
-              <div className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+              <div className="mt-0.5 text-[10px] font-semibold text-emerald-700">
                 Owner: {preset.owner}
               </div>
-              <div className="text-[10px] text-[#2563EB] font-semibold mt-1 flex items-center gap-1">
+              <div className="mt-1 flex items-center gap-1 text-[10px] font-semibold text-blue-600">
                 Load Specimen Scans &rarr;
               </div>
             </button>
@@ -636,7 +636,7 @@ export const UploadView: React.FC<UploadViewProps> = ({
       )}
 
       {/* Upload Form */}
-      <form onSubmit={handleSubmitUpload} className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
+      <form onSubmit={handleSubmitUpload} className="paper-card space-y-6 rounded-2xl p-5 sm:p-6">
         {/* Drag & Drop Area */}
         <div
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}

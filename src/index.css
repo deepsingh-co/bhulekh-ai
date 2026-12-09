@@ -1,5 +1,56 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f6f3ea;
+  --color-paper: #fffdf8;
+  --color-line: #e7e2d5;
+  --color-forest: #123b2a;
+  --color-forest-deep: #0a2a1d;
+  --color-gold: #c8962b;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Shared editorial surface ─────────────────────────────────── */
+
+.paper-card {
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  box-shadow:
+    0 1px 2px rgba(16, 37, 26, 0.04),
+    0 12px 32px -28px rgba(16, 37, 26, 0.35);
+}
+
+.hero-mesh {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(164, 214, 94, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 82% 0%, rgba(200, 150, 43, 0.18) 0%, transparent 38%),
+    linear-gradient(135deg, #123b2a 0%, #0b3021 58%, #092719 100%);
+}
+
+.fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 253, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 253, 248, 0.055) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
 @keyframes laser-sweep {
   0% {
     top: 0%;

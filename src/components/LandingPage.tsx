@@ -131,45 +131,45 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }}>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-slate-200/70">
+      <section className="relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="cadastral-grid absolute inset-0" />
-          <div className="absolute -left-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-emerald-200/45 blur-3xl" />
-          <div className="absolute right-[-10rem] top-24 h-[28rem] w-[28rem] rounded-full bg-amber-100/70 blur-3xl" />
+          <div className="absolute -left-32 -top-40 h-[36rem] w-[36rem] rounded-full bg-emerald-200/35 blur-3xl" />
+          <div className="absolute right-[-10rem] top-16 h-[30rem] w-[30rem] rounded-full bg-amber-200/40 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20 min-[1000px]:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20 min-[1000px]:grid-cols-[1.05fr_0.95fr]">
           <div className="animate-landing-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-800 shadow-sm backdrop-blur">
+              <Sparkles className="h-3.5 w-3.5 text-amber-600" />
               Digital India · DILRMP 2.0
             </span>
 
-            <h1 className="mt-5 max-w-xl text-4xl font-black leading-[1.04] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-6 max-w-xl font-display text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-950 sm:text-[3.4rem] lg:text-[3.9rem]">
               Land records,
-              <span className="mt-1 block bg-gradient-to-r from-[#166534] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
+              <span className="mt-1 block bg-gradient-to-r from-[#14532d] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
                 without the runaround.
               </span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
               {t('citizen_hero_sub')}
             </p>
 
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={() => onNavigate('signup')}
-                className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#166534] px-5 py-3 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-[#14532d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-xs font-bold text-white shadow-lg shadow-emerald-950/25 transition hover:bg-[#0d3323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
-                <UserPlus className="h-4 w-4" />
+                <UserPlus className="h-4 w-4 text-amber-300" />
                 Create citizen account
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('login')}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-5 py-3 text-xs font-bold text-slate-800 shadow-sm backdrop-blur transition hover:border-emerald-300 hover:bg-white hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-paper/85 px-5 py-3 text-xs font-bold text-slate-800 shadow-sm backdrop-blur transition hover:border-emerald-300 hover:bg-white hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
                 Sign in to portal
                 <ArrowRight className="h-4 w-4" />
@@ -199,7 +199,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
           {/* Record preview */}
           <div className="relative mx-auto w-full max-w-md animate-landing-up-delayed">
             <div aria-hidden="true" className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-emerald-300/40 via-amber-200/30 to-teal-200/40 blur-2xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_30px_90px_-30px_rgba(6,78,59,0.5)] ring-1 ring-slate-900/5">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-[0_30px_90px_-32px_rgba(9,39,25,0.55)] ring-1 ring-slate-900/5">
               <div className="h-1.5 bg-gradient-to-r from-[#FF9933] via-amber-300 to-[#138808]" />
               <div className="p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-3">
@@ -257,26 +257,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Stats */}
-      <section className="border-b border-slate-200 bg-white/70">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-slate-200 sm:grid-cols-4 sm:divide-y-0">
-          {STATS.map((stat) => (
-            <div key={stat.label} className="px-5 py-4 text-center sm:py-5">
-              <dd className="text-xl font-black tracking-tight text-emerald-900 sm:text-2xl">{stat.value}</dd>
-              <dt className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-500 sm:text-[10px]">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
+      <section className="border-y border-line bg-canvas">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <dl className="relative -mt-8 mb-6 grid grid-cols-2 divide-x divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper shadow-[0_18px_45px_-32px_rgba(9,39,25,0.45)] sm:grid-cols-4 sm:divide-y-0">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="px-5 py-5 text-center">
+                <dd className="font-display text-2xl font-extrabold tracking-tight text-forest sm:text-[1.75rem]">{stat.value}</dd>
+                <dt className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-[10px]">{stat.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       {/* Language strip */}
-      <section className="border-b border-slate-200/80 bg-[#F4F7F2]">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
-            <Languages className="h-3.5 w-3.5 text-emerald-600" />
+      <section className="border-b border-line bg-[#f1eee3]">
+        <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto px-4 py-3.5 sm:px-6 lg:px-8">
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-600">
+            <Languages className="h-3.5 w-3.5 text-emerald-700" />
             Available in
           </span>
           {supportedLanguages.map((language) => (
-            <span key={language.code} className="shrink-0 rounded-full border border-slate-200 bg-white/80 px-2.5 py-1 text-[10.5px] font-semibold text-slate-600">
+            <span key={language.code} className="shrink-0 rounded-full border border-line bg-paper px-2.5 py-1 text-[10.5px] font-semibold text-slate-600">
               {language.nativeName}
             </span>
           ))}
@@ -284,28 +286,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Features */}
-      <section id="features" className="scroll-mt-24 border-b border-slate-200/70 bg-white/60 py-14 sm:py-16">
+      <section id="features" className="scroll-mt-24 border-b border-line bg-paper/60 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700">Platform</span>
-            <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-[2rem]">
               Everything between a scanned deed and a trusted record.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
               A single workflow for ingestion, AI extraction, human verification, publication and citizen access.
             </p>
           </div>
 
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
-                <div key={feature.title} className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 transition group-hover:bg-emerald-600 group-hover:text-white">
+                <div key={feature.title} className="group rounded-2xl border border-line bg-paper p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-[0_18px_40px_-26px_rgba(9,39,25,0.45)]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 transition group-hover:bg-forest group-hover:text-amber-300">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-3 text-sm font-bold text-slate-900">{feature.title}</h3>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">{feature.description}</p>
+                  <h3 className="mt-4 text-sm font-bold text-slate-900">{feature.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{feature.description}</p>
                 </div>
               );
             })}
@@ -314,33 +316,34 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Workflow */}
-      <section id="workflow" className="relative scroll-mt-24 overflow-hidden bg-[#0b3d22] py-14 text-white sm:py-16">
+      <section id="workflow" className="relative scroll-mt-24 overflow-hidden bg-forest py-14 text-white sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-24 top-0 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
-          <div className="absolute bottom-0 left-1/4 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl" />
+          <div className="fine-grid absolute inset-0 opacity-60" />
+          <div className="absolute -right-24 top-0 h-80 w-80 rounded-full bg-emerald-400/15 blur-3xl" />
+          <div className="absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300">How it works</span>
-            <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-[2rem]">
               Four controlled steps from paper to published record.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-emerald-100/80">
+            <p className="mt-2.5 text-sm leading-relaxed text-emerald-100/70">
               Automation accelerates the work; authorised officers remain accountable for the final record.
             </p>
           </div>
 
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-9 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, index) => {
               const Icon = step.icon;
               return (
-                <li key={step.title} className="relative rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm">
+                <li key={step.title} className="relative rounded-2xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur-sm transition hover:border-white/20 hover:bg-white/[0.08]">
                   <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-amber-300">STEP 0{index + 1}</span>
-                  <span className="mt-3 flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-amber-200">
-                    <Icon className="h-4.5 w-4.5" />
+                  <span className="mt-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-amber-200 ring-1 ring-white/10">
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-3 text-sm font-bold">{step.title}</h3>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-emerald-100/70">{step.description}</p>
+                  <h3 className="mt-3.5 text-sm font-bold">{step.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-emerald-100/65">{step.description}</p>
                 </li>
               );
             })}
@@ -349,15 +352,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Roles */}
-      <section id="roles" className="scroll-mt-24 border-b border-slate-200/70 bg-[#F4F7F2] py-14 sm:py-16">
+      <section id="roles" className="scroll-mt-24 border-b border-line bg-canvas py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700">Role-based access</span>
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-[2rem]">
                 One platform. Four focused workspaces.
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                 Every role sees only the tools and records it needs. Officer accounts are provisioned by the district administrator.
               </p>
             </div>
@@ -370,16 +373,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </button>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {ROLES.map((role) => {
               const Icon = role.icon;
               return (
-                <div key={role.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
+                <div key={role.title} className="flex flex-col rounded-2xl border border-line bg-paper p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-3 text-sm font-bold text-slate-900">{role.title}</h3>
-                  <p className="mt-1 flex-1 text-[11.5px] leading-relaxed text-slate-500">{role.description}</p>
+                  <h3 className="mt-4 text-sm font-bold text-slate-900">{role.title}</h3>
+                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-500">{role.description}</p>
                   {role.selfSignup ? (
                     <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                       <button
@@ -414,18 +417,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Security */}
-      <section id="security" className="scroll-mt-24 border-b border-slate-200/70 bg-white/60 py-14 sm:py-16">
+      <section id="security" className="scroll-mt-24 border-b border-line bg-paper/60 py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700">Security & governance</span>
-            <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-[2rem]">
               Built for public trust, not just a demo.
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-600">
               Land records are sensitive. The platform combines cryptographic seals, strict role boundaries and a permanent audit trail so every change can be traced.
             </p>
 
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
                 { icon: Lock, title: 'JWT sessions', text: 'Short-lived access tokens with refresh rotation.' },
                 { icon: Fingerprint, title: 'bcrypt hashing', text: 'Salted password hashes, never plaintext credentials.' },
@@ -434,7 +437,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <li key={item.title} className="rounded-xl border border-slate-200 bg-white p-3">
+                  <li key={item.title} className="rounded-xl border border-line bg-paper p-3.5">
                     <span className="flex items-center gap-2 text-[11px] font-bold text-slate-900">
                       <Icon className="h-4 w-4 text-emerald-600" />
                       {item.title}
@@ -446,7 +449,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg shadow-emerald-900/5">
+          <div className="rounded-2xl border border-line bg-paper p-5 shadow-[0_22px_60px_-40px_rgba(9,39,25,0.5)]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
@@ -488,17 +491,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[#F4F7F2] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#166534] via-[#14532d] to-teal-800 px-6 py-10 text-center text-white shadow-2xl shadow-emerald-950/20 sm:px-10 sm:py-12">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30">
-            <div className="cadastral-grid absolute inset-0" />
+      <section className="bg-canvas px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="hero-mesh relative mx-auto max-w-7xl overflow-hidden rounded-3xl px-6 py-12 text-center text-white shadow-2xl shadow-emerald-950/25 sm:px-10 sm:py-14">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div className="fine-grid absolute inset-0 opacity-50" />
           </div>
           <div className="relative mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-100">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-100">
               <Database className="h-3.5 w-3.5 text-amber-300" />
               Start with a verified record
             </span>
-            <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">
+            <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight sm:text-[2rem]">
               Your land records should be easier to reach.
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-emerald-100/85">

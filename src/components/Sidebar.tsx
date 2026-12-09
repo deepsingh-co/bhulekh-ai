@@ -227,31 +227,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const treeBranches = getTreeBranches();
 
   const sidebarContent = (
-    <div className="flex flex-col h-full select-none bg-slate-900 text-slate-300 overflow-hidden">
+    <div className="flex flex-col h-full select-none overflow-hidden bg-forest-deep text-emerald-50/75">
       {/* 1. Header & Role Summary */}
-      <div className="p-4 border-b border-slate-800 shrink-0 bg-slate-950/60">
-        <div className="flex items-start justify-between">
-          <div>
-            <div className="text-[10px] uppercase font-bold text-amber-400 tracking-wider flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      <div className="shrink-0 border-b border-white/10 bg-white/[0.035] p-4">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-300/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
               {t('current_role')}
             </div>
-            <div className="text-sm font-bold text-white mt-1">
+            <div className="mt-1.5 font-display text-sm font-bold text-white">
               {role === 'GOVERNMENT_OFFICER' && t('role_gov_officer')}
               {role === 'VERIFICATION_OFFICER' && t('role_ver_officer')}
               {role === 'DISTRICT_ADMIN' && t('role_dist_admin')}
               {role === 'CITIZEN' && t('role_citizen')}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5 truncate">
+            <div className="mt-1 truncate text-[11px] text-emerald-50/45">
               {currentUser?.name || (role === 'CITIZEN' ? 'Public User' : 'Authorized Officer')}
-              {currentUser?.district ? ` • ${currentUser.district}` : ''}
+              {currentUser?.district ? ` · ${currentUser.district}` : ''}
             </div>
           </div>
 
           {onCloseMobile && (
             <button
               onClick={onCloseMobile}
-              className="lg:hidden p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer"
+              className="cursor-pointer rounded-lg p-1.5 text-emerald-50/60 transition hover:bg-white/10 hover:text-white lg:hidden"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -261,7 +261,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* 2. Three-Branch Sidebar Navigation Tree */}
-      <nav className="flex-1 px-3 py-3 space-y-4 overflow-y-auto no-scrollbar">
+      <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto no-scrollbar">
         {treeBranches.map((branch) => {
           const BranchIcon = branch.icon;
           const isCollapsed = collapsedBranches[branch.id];
@@ -272,25 +272,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={() => toggleBranch(branch.id)}
-                className="w-full flex items-center justify-between px-2 py-1.5 text-[11px] font-bold text-slate-400 hover:text-slate-200 uppercase tracking-wider rounded transition cursor-pointer hover:bg-slate-800/40"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-50/40 transition hover:bg-white/[0.04] hover:text-emerald-50/80"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-mono font-bold text-amber-400/90 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700/60">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="rounded border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9px] font-bold text-amber-300/90">
                     {branch.branchNumber}
                   </span>
-                  <BranchIcon className="w-3.5 h-3.5 text-slate-400" />
+                  <BranchIcon className="h-3.5 w-3.5 text-emerald-100/40" />
                   <span className="truncate">{branch.title}</span>
                 </div>
                 {isCollapsed ? (
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+                  <ChevronRight className="h-3.5 w-3.5 text-emerald-100/30" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                  <ChevronDown className="h-3.5 w-3.5 text-emerald-100/30" />
                 )}
               </button>
 
               {/* Branch Items with Tree Connector Line */}
               {!isCollapsed && (
-                <div className="pl-3 ml-2.5 border-l border-slate-800 space-y-1 py-0.5">
+                <div className="ml-2.5 space-y-1 border-l border-white/10 py-0.5 pl-3">
                   {branch.items.map((item) => {
                     const Icon = item.icon;
                     const isActive = activeTab === item.id;
@@ -299,38 +299,42 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <button
                         key={item.id}
                         onClick={() => handleTabChange(item.id)}
-                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-medium transition cursor-pointer relative ${
+                        className={`relative flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-xs font-medium transition ${
                           isActive
-                            ? 'bg-[#166534] text-white shadow-xs font-semibold'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                            ? 'bg-[#f6f3ea] font-semibold text-forest shadow-[0_6px_18px_-12px_rgba(0,0,0,0.65)]'
+                            : 'text-emerald-50/65 hover:bg-white/[0.06] hover:text-white'
                         }`}
                       >
                         {/* Active Left Indicator Pip */}
                         {isActive && (
-                          <span className="absolute -left-[13px] top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          <span className="absolute -left-[13px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-amber-400" />
                         )}
 
                         <div className="flex items-center gap-2.5 truncate">
-                          <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-400'}`} />
+                          <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-emerald-700' : 'text-emerald-100/40'}`} />
                           <span className="truncate">{item.label}</span>
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                        <div className="ml-2 flex shrink-0 items-center gap-1.5">
                           {item.count !== undefined && item.count > 0 && (
                             <span
-                              className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
+                              className={`rounded px-1.5 py-0.2 text-[10px] font-bold ${
                                 isActive
-                                  ? 'bg-white/20 text-white'
+                                  ? 'bg-emerald-800 text-white'
                                   : item.highlight
-                                  ? 'bg-amber-500 text-slate-950 font-bold'
-                                  : 'bg-slate-800 text-slate-300 border border-slate-700'
+                                  ? 'bg-amber-400 text-[#0a2a1d] font-bold'
+                                  : 'border border-white/10 bg-white/10 text-emerald-50/80'
                               }`}
                             >
                               {item.count}
                             </span>
                           )}
                           {item.badge && (
-                            <span className="text-[9px] px-1.5 py-0.2 bg-blue-500/20 text-blue-300 rounded font-semibold border border-blue-400/30">
+                            <span className={`rounded px-1.5 py-0.2 text-[9px] font-semibold ${
+                              isActive
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'border border-amber-300/20 bg-amber-300/10 text-amber-300/90'
+                            }`}>
                               {item.badge}
                             </span>
                           )}
@@ -346,18 +350,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       {/* 3. Official Support / Helpline Card */}
-      <div className="p-3 m-3 bg-slate-950/80 rounded-lg border border-slate-800 text-[11px] text-slate-400 shrink-0">
-        <div className="font-semibold text-slate-200 flex items-center justify-between">
+      <div className="m-3 shrink-0 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-[11px] text-emerald-50/50">
+        <div className="flex items-center justify-between font-semibold text-emerald-50/90">
           <span className="flex items-center gap-1.5">
-            <Phone className="w-3 h-3 text-emerald-400" />
+            <Phone className="h-3 w-3 text-amber-300" />
             <span>Revenue Helpline</span>
           </span>
-          <span className="text-emerald-400 font-mono text-[10px] bg-emerald-950/80 px-1.5 py-0.2 rounded border border-emerald-800/60">
+          <span className="rounded border border-emerald-400/20 bg-emerald-400/10 px-1.5 py-0.2 font-mono text-[9px] font-bold text-emerald-300">
             24x7
           </span>
         </div>
-        <div className="mt-1 font-mono font-bold text-slate-100 text-xs">1800-11-2026</div>
-        <div className="text-[10px] text-slate-500 mt-1">Smart India Hackathon 2026 Prototype</div>
+        <div className="mt-1.5 font-mono text-xs font-bold text-white">1800-11-2026</div>
+        <div className="mt-1 text-[10px] text-emerald-50/35">Smart India Hackathon 2026 Prototype</div>
       </div>
     </div>
   );
@@ -365,7 +369,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:flex w-64 bg-slate-900 text-slate-300 flex-col shrink-0 min-h-[calc(100vh-69px)] border-r border-slate-800">
+      <aside className="hidden min-h-[calc(100vh-97px)] w-[264px] shrink-0 flex-col border-r border-white/10 bg-forest-deep text-emerald-50/75 lg:flex">
         {sidebarContent}
       </aside>
 
@@ -380,7 +384,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           />
 
           {/* Drawer content sliding in from left */}
-          <div className="relative w-4/5 max-w-xs bg-slate-900 text-slate-300 h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
+          <div className="relative z-10 flex h-full w-4/5 max-w-xs flex-col bg-forest-deep text-emerald-50/75 shadow-2xl animate-in slide-in-from-left duration-200">
             {sidebarContent}
           </div>
         </div>
