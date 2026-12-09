@@ -6,12 +6,8 @@ import {
   CheckCircle2,
   XCircle,
   TrendingUp,
-  Filter,
   Search,
-  ArrowUpDown,
-  ExternalLink,
   ShieldCheck,
-  RotateCcw
 } from 'lucide-react';
 
 interface VerificationOfficerDashboardProps {
@@ -24,6 +20,14 @@ interface VerificationOfficerDashboardProps {
   onNavigateTab?: (tab: any) => void;
 }
 
+const statusChip = (status: string) => {
+  if (status === 'Published') return 'border-emerald-200 bg-emerald-50 text-emerald-800';
+  if (status === 'Verified') return 'border-blue-200 bg-blue-50 text-blue-800';
+  if (status === 'Pending Verification') return 'border-amber-200 bg-amber-50 text-amber-800';
+  if (status === 'Rejected') return 'border-red-200 bg-red-50 text-red-700';
+  return 'border-line bg-canvas text-slate-600';
+};
+
 export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboardProps> = ({
   user,
   records,
@@ -31,7 +35,6 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
   onStartVerification,
   onOpenRecordDetail,
   onSelectRecord,
-  onNavigateTab,
 }) => {
   const handleVerify = onStartVerification || onOpenVerificationModal || (() => {});
   const handleDetail = onSelectRecord || onOpenRecordDetail || (() => {});
@@ -79,128 +82,139 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
     return true;
   });
 
+  const widgets = [
+    {
+      label: 'Pending Reviews',
+      value: pendingReviews,
+      note: 'Requires verification',
+      icon: FileSignature,
+      valueClass: 'text-amber-700',
+      iconClass: 'bg-amber-50 text-amber-700 ring-amber-100',
+    },
+    {
+      label: 'High Risk Records',
+      value: highRiskRecords,
+      note: 'Disputes / low confidence',
+      icon: AlertTriangle,
+      valueClass: 'text-red-700',
+      iconClass: 'bg-red-50 text-red-700 ring-red-100',
+    },
+    {
+      label: 'Average Confidence',
+      value: `${avgConfidence}%`,
+      note: 'AI OCR accuracy score',
+      icon: TrendingUp,
+      valueClass: 'text-emerald-700',
+      iconClass: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+    },
+    {
+      label: 'Approved Today',
+      value: approvedToday,
+      note: 'Published to citizen portal',
+      icon: CheckCircle2,
+      valueClass: 'text-blue-700',
+      iconClass: 'bg-blue-50 text-blue-700 ring-blue-100',
+    },
+    {
+      label: 'Rejected Today',
+      value: rejectedToday,
+      note: 'Discrepancy returned',
+      icon: XCircle,
+      valueClass: 'text-slate-900',
+      iconClass: 'bg-canvas text-slate-700 ring-line',
+    },
+  ];
+
+  const selectClass =
+    'w-full rounded-lg border border-line bg-canvas/70 px-2 py-1.5 text-xs text-slate-800 transition hover:bg-paper focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15';
+
   return (
     <div className="space-y-6">
       {/* Officer Header */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <section className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5 md:flex-row md:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+            <span className="h-2 w-2 rounded-full bg-amber-500" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-700">
               Gazetted Verification Officer Console
             </span>
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-            {officerName} • {officerDesignation}
+          <h2 className="mt-1.5 font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
+            {officerName} <span className="text-slate-400">·</span> {officerDesignation}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            District: <span className="font-semibold text-slate-700">{districtName}</span> • Authority: Digital Signature Endorsement & Cadastral Validation
+          <p className="mt-1 text-xs text-slate-500">
+            District: <span className="font-semibold text-slate-700">{districtName}</span> · Authority: Digital Signature Endorsement & Cadastral Validation
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-lg w-full sm:w-auto">
-          <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="flex w-full items-start gap-2 rounded-xl border border-amber-200 bg-[#fbf3df] px-3 py-2.5 text-xs text-amber-900 sm:w-auto">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>
             <strong>Human-in-the-Loop Active:</strong> Records with &lt;95% confidence mandate officer endorsement.
           </span>
         </div>
-      </div>
+      </section>
 
       {/* 5 Required Widgets */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Pending Reviews</span>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
-              <FileSignature className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-amber-700">{pendingReviews}</div>
-          <div className="mt-1 text-[11px] text-slate-500">Requires verification</div>
-        </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">High Risk Records</span>
-            <div className="w-8 h-8 rounded-lg bg-red-50 text-red-700 flex items-center justify-center">
-              <AlertTriangle className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-red-700">{highRiskRecords}</div>
-          <div className="mt-1 text-[11px] text-red-600 font-medium">Disputes / Low Conf</div>
-        </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Average Confidence</span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <TrendingUp className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-emerald-700">{avgConfidence}%</div>
-          <div className="mt-1 text-[11px] text-slate-500">AI OCR accuracy score</div>
-        </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Approved Today</span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-blue-700">{approvedToday}</div>
-          <div className="mt-1 text-[11px] text-slate-500">Published to citizen portal</div>
-        </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Rejected Today</span>
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
-              <XCircle className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900">{rejectedToday}</div>
-          <div className="mt-1 text-[11px] text-slate-500">Discrepancy returned</div>
-        </div>
-      </div>
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+        {widgets.map((widget) => {
+          const Icon = widget.icon;
+          return (
+            <article key={widget.label} className="paper-card rounded-2xl p-4">
+              <div className="flex items-start justify-between gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                  {widget.label}
+                </span>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 ${widget.iconClass}`}>
+                  <Icon className="h-4 w-4" />
+                </span>
+              </div>
+              <div className={`mt-2 font-display text-[1.7rem] font-extrabold leading-none ${widget.valueClass}`}>
+                {widget.value}
+              </div>
+              <div className="mt-2 text-[11px] text-slate-500">{widget.note}</div>
+            </article>
+          );
+        })}
+      </section>
 
       {/* Verification Queue Section with Filters & Table */}
-      <div className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
-        <div className="p-4 border-b border-slate-200 bg-slate-50/50">
-          <div className="flex flex-col md:flex-row justify-between md:items-center gap-3">
+      <section className="paper-card overflow-hidden rounded-2xl">
+        <div className="border-b border-line bg-[#f4f1e7]/60 p-4">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="flex items-center gap-2 font-display text-sm font-extrabold text-slate-950">
                 Verification Queue
-                <span className="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full font-bold">
-                  {filteredRecords.length} Records
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                  {filteredRecords.length} records
                 </span>
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="mt-1 text-xs text-slate-500">
                 Examine original archival deeds, inspect raw Sarvam OCR output, and review editable extracted fields.
               </p>
             </div>
 
             {/* Search */}
             <div className="relative w-full md:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search survey, owner, ID..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#166534] bg-white text-slate-900"
+                className="w-full rounded-lg border border-line bg-paper py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
               />
             </div>
           </div>
 
-          {/* Filters Bar: District, Village, Confidence, Pending, Approved, Rejected */}
-          <div className="mt-3 pt-3 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          {/* Filters Bar */}
+          <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-line pt-3 text-xs sm:grid-cols-4">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">Status</label>
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">Status</label>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full py-1 px-2 border border-slate-300 rounded text-xs text-slate-800 bg-white"
+                className={selectClass}
               >
                 <option value="All">All Statuses</option>
                 <option value="Pending Verification">Pending Verification</option>
@@ -212,11 +226,11 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">District</label>
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">District</label>
               <select
                 value={districtFilter}
                 onChange={(e) => setDistrictFilter(e.target.value)}
-                className="w-full py-1 px-2 border border-slate-300 rounded text-xs text-slate-800 bg-white"
+                className={selectClass}
               >
                 <option value="All">All Districts</option>
                 <option value="Nashik">Nashik</option>
@@ -225,11 +239,11 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">Village</label>
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">Village</label>
               <select
                 value={villageFilter}
                 onChange={(e) => setVillageFilter(e.target.value)}
-                className="w-full py-1 px-2 border border-slate-300 rounded text-xs text-slate-800 bg-white"
+                className={selectClass}
               >
                 <option value="All">All Villages</option>
                 <option value="Trimbak">Trimbak</option>
@@ -240,11 +254,11 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">Confidence Score</label>
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">Confidence Score</label>
               <select
                 value={confidenceFilter}
                 onChange={(e) => setConfidenceFilter(e.target.value)}
-                className="w-full py-1 px-2 border border-slate-300 rounded text-xs text-slate-800 bg-white"
+                className={selectClass}
               >
                 <option value="All">All Confidence</option>
                 <option value="High (>95%)">High (&gt;95% Verified)</option>
@@ -255,58 +269,46 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
           </div>
         </div>
 
-        {/* Mobile Verification Cards (< md screens) */}
-        <div className="md:hidden divide-y divide-slate-100">
+        {/* Mobile Verification Cards */}
+        <div className="divide-y divide-line/70 md:hidden">
           {filteredRecords.length === 0 ? (
-            <div className="text-center py-8 text-slate-400 text-xs">
+            <div className="py-8 text-center text-xs text-slate-400">
               No records match active filters in verification queue.
             </div>
           ) : (
             filteredRecords.map((record) => {
               const isPending = record.status === 'Pending Verification';
               return (
-                <div key={record.id} className="p-4 space-y-3 bg-white hover:bg-amber-50/20 transition">
+                <div key={record.id} className="space-y-3 bg-paper p-4 transition hover:bg-emerald-50/20">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-bold text-slate-900 text-sm">
+                      <div className="text-sm font-bold text-slate-900">
                         Survey No. {record.surveyNumber}
                       </div>
-                      <div className="text-[11px] text-slate-500 font-mono">
+                      <div className="font-mono text-[11px] text-slate-500">
                         {record.id}
                       </div>
                     </div>
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
-                        record.status === 'Published'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : record.status === 'Verified'
-                          ? 'bg-blue-100 text-blue-800'
-                          : record.status === 'Pending Verification'
-                          ? 'bg-amber-100 text-amber-800'
-                          : record.status === 'Rejected'
-                          ? 'bg-red-100 text-red-800'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
-                    >
+                    <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusChip(record.status)}`}>
                       {record.status}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-200/70">
+                  <div className="grid grid-cols-2 gap-2 rounded-xl border border-line/80 bg-canvas/60 p-2.5 text-xs">
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Owner:</span>
-                      <span className="font-semibold text-slate-900 truncate block">{record.ownerName}</span>
+                      <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">Owner</span>
+                      <span className="mt-0.5 block truncate font-semibold text-slate-900">{record.ownerName}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Location:</span>
-                      <span className="font-medium text-slate-800 truncate block">
+                      <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">Location</span>
+                      <span className="mt-0.5 block truncate font-medium text-slate-800">
                         {record.village}, {record.district}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block">AI Confidence:</span>
+                      <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">AI Confidence</span>
                       <span
-                        className={`font-bold ${
+                        className={`mt-0.5 block font-bold ${
                           record.overallConfidence >= 95
                             ? 'text-emerald-700'
                             : record.overallConfidence >= 70
@@ -318,24 +320,24 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Uploaded:</span>
-                      <span className="text-slate-600 font-mono text-[11px]">{record.uploadDate}</span>
+                      <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">Uploaded</span>
+                      <span className="mt-0.5 block font-mono text-[11px] text-slate-600">{record.uploadDate}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-1">
+                  <div className="flex items-center justify-end gap-2 pt-0.5">
                     {isPending ? (
                       <button
                         onClick={() => handleVerify(record)}
-                        className="w-full py-2 text-xs font-bold text-white bg-[#166534] hover:bg-[#14532d] rounded-md transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-forest py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#0d3323]"
                       >
-                        <FileSignature className="w-4 h-4" />
+                        <FileSignature className="h-4 w-4 text-amber-300" />
                         Review & Verify Record
                       </button>
                     ) : (
                       <button
                         onClick={() => handleDetail(record)}
-                        className="w-full py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition cursor-pointer text-center"
+                        className="w-full cursor-pointer rounded-lg border border-line bg-paper py-2 text-center text-xs font-semibold text-slate-700 transition hover:bg-canvas"
                       >
                         View Record Dossier
                       </button>
@@ -347,10 +349,10 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
           )}
         </div>
 
-        {/* Required Table Columns (>= md screens): Survey Number, Village, Confidence, Status, Assigned Officer, Upload Date */}
-        <div className="hidden md:block overflow-x-auto">
+        {/* Required Table Columns (>= md screens) */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+            <thead className="border-b border-line bg-[#f4f1e7] text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">
               <tr>
                 <th className="px-4 py-3">Survey Number</th>
                 <th className="px-4 py-3">Village & Taluka</th>
@@ -362,10 +364,10 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
                 <th className="px-4 py-3 text-right">Verification Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line/70">
               {filteredRecords.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-8 text-slate-400">
+                  <td colSpan={8} className="py-8 text-center text-slate-400">
                     No records match the active filters in verification queue.
                   </td>
                 </tr>
@@ -373,21 +375,21 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
                 filteredRecords.map((record) => {
                   const isPending = record.status === 'Pending Verification';
                   return (
-                    <tr key={record.id} className="hover:bg-amber-50/30 transition">
-                      <td className="px-4 py-3 font-mono font-bold text-slate-900">
+                    <tr key={record.id} className="transition hover:bg-emerald-50/25">
+                      <td className="px-4 py-3.5 font-mono font-bold text-slate-900">
                         {record.surveyNumber}
-                        <div className="text-[10px] text-slate-400 font-normal font-sans">
+                        <div className="font-sans text-[10px] font-normal text-slate-400">
                           {record.id}
                         </div>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <div className="font-semibold text-slate-800">{record.village}</div>
                         <div className="text-[11px] text-slate-500">{record.taluka}, {record.district}</div>
                       </td>
-                      <td className="px-4 py-3 font-medium text-slate-900">
+                      <td className="px-4 py-3.5 font-medium text-slate-900">
                         {record.ownerName}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`font-bold ${
@@ -401,7 +403,7 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
                             {record.overallConfidence}%
                           </span>
                           <span
-                            className={`text-[9px] px-1.5 py-0.2 rounded font-semibold ${
+                            className={`rounded px-1.5 py-0.2 text-[9px] font-semibold ${
                               record.overallConfidence >= 95
                                 ? 'bg-emerald-100 text-emerald-800'
                                 : record.overallConfidence >= 70
@@ -417,43 +419,31 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
                           </span>
                         </div>
                       </td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${
-                            record.status === 'Published'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : record.status === 'Verified'
-                              ? 'bg-blue-100 text-blue-800'
-                              : record.status === 'Pending Verification'
-                              ? 'bg-amber-100 text-amber-800 font-bold'
-                              : record.status === 'Rejected'
-                              ? 'bg-red-100 text-red-800'
-                              : 'bg-slate-100 text-slate-700'
-                          }`}
-                        >
+                      <td className="px-4 py-3.5">
+                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${statusChip(record.status)}`}>
                           {record.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-slate-600">
+                      <td className="px-4 py-3.5 text-slate-600">
                         {record.assignedOfficerName || 'Senior Tehsildar'}
                       </td>
-                      <td className="px-4 py-3 text-slate-500 font-mono text-[11px]">
+                      <td className="px-4 py-3.5 font-mono text-[11px] text-slate-500">
                         {record.uploadDate}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3.5 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           {isPending ? (
                             <button
                               onClick={() => handleVerify(record)}
-                              className="px-3 py-1.5 text-xs font-bold text-white bg-[#166534] hover:bg-[#14532d] rounded-md transition shadow-xs flex items-center gap-1"
+                              className="flex cursor-pointer items-center gap-1 rounded-lg bg-forest px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#0d3323]"
                             >
-                              <FileSignature className="w-3.5 h-3.5" />
+                              <FileSignature className="h-3.5 w-3.5 text-amber-300" />
                               Review & Verify
                             </button>
                           ) : (
                             <button
                               onClick={() => handleDetail(record)}
-                              className="px-2.5 py-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition"
+                              className="cursor-pointer rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-canvas"
                             >
                               View Record
                             </button>
@@ -467,7 +457,7 @@ export const VerificationOfficerDashboard: React.FC<VerificationOfficerDashboard
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

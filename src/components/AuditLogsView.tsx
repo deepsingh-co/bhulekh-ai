@@ -65,7 +65,7 @@ export const AuditLogsView: React.FC<AuditLogsViewProps> = ({ initialLogs = [] }
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="paper-card p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
@@ -91,7 +91,7 @@ export const AuditLogsView: React.FC<AuditLogsViewProps> = ({ initialLogs = [] }
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div className="paper-card p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3">
         <form onSubmit={handleSearchSubmit} className="flex-1 w-full relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input

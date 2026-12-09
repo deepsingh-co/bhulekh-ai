@@ -218,7 +218,7 @@ function BhulekhApp() {
   const isCitizen = currentUser.role === 'CITIZEN';
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col text-slate-900 font-sans">
+    <div className="min-h-screen bg-canvas flex flex-col text-slate-900 font-sans">
       {/* 1. Official Government Header Bar */}
       <GovernmentHeader
         currentUser={currentUser}
@@ -332,36 +332,36 @@ function BhulekhApp() {
             {activeTab === 'records_list' && (
               <div className="space-y-4">
                 {/* Repository Header & Summary Counters */}
-                <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="paper-card flex flex-col justify-between gap-4 rounded-2xl p-5 md:flex-row md:items-center">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                      <h2 className="font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
                         District Land Records Master Repository
                       </h2>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                      <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[10px] font-bold text-slate-600">
                         {records.length} Total Records
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
                         {records.filter(r => r.status === 'Published' || r.status === 'Verified').length} Searchable by Citizens
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-1 max-w-2xl">
+                    <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-slate-500">
                       Certified cadastral repository with live database persistence, OCR extraction indices, and public citizen search indexing.
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
+                  <div className="flex w-full flex-wrap items-center gap-2 sm:flex-nowrap md:w-auto">
                     <button
                       onClick={() => handleOpenCitizenSearch('')}
-                      className="flex-1 sm:flex-initial px-3.5 py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-md transition shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100 sm:flex-initial"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5" />
                       Open Citizen Search View
                     </button>
                     {currentUser.role === 'GOVERNMENT_OFFICER' && (
                       <button
                         onClick={() => setActiveTab('upload_record')}
-                        className="flex-1 sm:flex-initial px-4 py-2 text-xs font-bold text-white bg-[#166534] hover:bg-[#14532d] rounded-md transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-forest px-4 py-2 text-xs font-bold text-white shadow-md shadow-emerald-950/20 transition hover:bg-[#0d3323] sm:flex-initial"
                       >
                         + Ingest New Record
                       </button>
@@ -370,15 +370,15 @@ function BhulekhApp() {
                 </div>
 
                 {/* Search & Filter Toolbar */}
-                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="paper-card flex flex-col items-stretch gap-3 rounded-2xl p-4 sm:flex-row sm:items-center">
                   <div className="relative flex-1">
-                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       value={recordListSearch}
                       onChange={(e) => setRecordListSearch(e.target.value)}
                       placeholder="Search by Survey No, Owner Name, Village, Khata No, or Record ID..."
-                      className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
+                      className="w-full rounded-xl border border-line bg-canvas/60 py-2 pl-9 pr-4 text-xs text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-600 focus:bg-paper focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
                     />
                   </div>
 
@@ -386,7 +386,7 @@ function BhulekhApp() {
                     <select
                       value={recordListStatusFilter}
                       onChange={(e) => setRecordListStatusFilter(e.target.value)}
-                      className="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                      className="cursor-pointer rounded-xl border border-line bg-canvas/60 px-3 py-2 text-xs text-slate-700 transition hover:bg-paper focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
                     >
                       <option value="All">All Statuses</option>
                       <option value="Published">Published (Live to Citizens)</option>
@@ -397,7 +397,7 @@ function BhulekhApp() {
                     <select
                       value={recordListDistrictFilter}
                       onChange={(e) => setRecordListDistrictFilter(e.target.value)}
-                      className="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                      className="cursor-pointer rounded-xl border border-line bg-canvas/60 px-3 py-2 text-xs text-slate-700 transition hover:bg-paper focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
                     >
                       <option value="All">All Districts</option>
                       {Array.from(new Set(records.map(r => r.district).filter(Boolean))).sort().map(d => (
@@ -412,7 +412,7 @@ function BhulekhApp() {
                           setRecordListStatusFilter('All');
                           setRecordListDistrictFilter('All');
                         }}
-                        className="px-3 py-2 text-xs text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer"
+                        className="cursor-pointer rounded-xl bg-canvas px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-paper hover:text-slate-900"
                       >
                         Reset
                       </button>
@@ -421,10 +421,10 @@ function BhulekhApp() {
                 </div>
 
                 {/* Master Records Table */}
-                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+                <div className="paper-card overflow-hidden rounded-2xl">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+                      <thead className="border-b border-line bg-[#f4f1e7] text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">
                         <tr>
                           <th className="px-4 py-3">Survey & ID</th>
                           <th className="px-4 py-3">Owner / Khatedar</th>
@@ -435,7 +435,7 @@ function BhulekhApp() {
                           <th className="px-4 py-3 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-line/70">
                         {filteredMasterRecords.length === 0 ? (
                           <tr>
                             <td colSpan={7} className="px-4 py-12 text-center text-slate-500">
@@ -446,7 +446,7 @@ function BhulekhApp() {
                           </tr>
                         ) : (
                           filteredMasterRecords.map((r) => (
-                            <tr key={r.id} className="hover:bg-slate-50/80 transition">
+                            <tr key={r.id} className="transition hover:bg-emerald-50/25">
                               <td className="px-4 py-3 font-mono font-bold text-slate-900">
                                 <div className="text-sm text-emerald-900 font-bold">Survey {r.surveyNumber}</div>
                                 <div className="text-[10px] text-slate-400 font-normal">ID: {r.id}</div>
@@ -501,7 +501,7 @@ function BhulekhApp() {
                                   <button
                                     disabled={isPublishingDirect === r.id}
                                     onClick={() => handleDirectPublish(r.id)}
-                                    className="px-2.5 py-1 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded transition shadow-2xs inline-flex items-center gap-1 disabled:opacity-50 cursor-pointer"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-forest px-2.5 py-1 text-xs font-bold text-white shadow-sm transition hover:bg-[#0d3323] disabled:opacity-50"
                                   >
                                     <Check className="w-3 h-3" />
                                     Publish
@@ -511,7 +511,7 @@ function BhulekhApp() {
                                 {(r.status === 'Published' || r.status === 'Verified') && (
                                   <button
                                     onClick={() => handleOpenCitizenSearch(r.surveyNumber)}
-                                    className="px-2.5 py-1 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded transition inline-flex items-center gap-1 cursor-pointer"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 transition hover:bg-blue-100"
                                     title="Open the public Citizen Portal and search this record"
                                   >
                                     <ExternalLink className="w-3 h-3" />
@@ -530,7 +530,7 @@ function BhulekhApp() {
 
                                 <button
                                   onClick={() => setSelectedRecordForDetail(r)}
-                                  className="px-2.5 py-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition cursor-pointer"
+                                  className="cursor-pointer rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-canvas"
                                 >
                                   View Dossier
                                 </button>

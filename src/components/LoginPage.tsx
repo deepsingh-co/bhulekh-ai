@@ -171,14 +171,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
           <div className="mt-5 grid items-start gap-8 min-[900px]:grid-cols-[0.92fr_1.08fr] min-[900px]:gap-10 lg:gap-14">
             {/* Context panel */}
             <div className="animate-landing-up">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800 shadow-sm backdrop-blur">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                 Secure single sign-on
               </span>
 
-              <h1 className="mt-4 text-3xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-4xl">
+              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.06] tracking-[-0.03em] text-slate-950 sm:text-[2.6rem]">
                 One account.
-                <span className="mt-1 block bg-gradient-to-r from-[#166534] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
+                <span className="mt-1 block bg-gradient-to-r from-[#14532d] via-emerald-700 to-teal-600 bg-clip-text text-transparent">
                   Every land record service.
                 </span>
               </h1>
@@ -197,8 +197,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                       onClick={() => handleRoleSelect(preset)}
                       className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3 text-left shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
                         selectedRole === preset.role
-                          ? 'border-emerald-300 bg-white ring-1 ring-emerald-600/15'
-                          : 'border-slate-200/80 bg-white/60 hover:border-emerald-200 hover:bg-white'
+                          ? 'border-emerald-300 bg-paper ring-1 ring-emerald-600/15'
+                          : 'border-line bg-paper/60 hover:border-emerald-200 hover:bg-paper'
                       }`}
                     >
                       <span
@@ -240,7 +240,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                 </span>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-slate-200/80 bg-white/70 p-4 shadow-sm backdrop-blur">
+              <div className="mt-6 rounded-2xl border border-line bg-paper/80 p-4 shadow-sm backdrop-blur">
                 <div className="flex items-start gap-2.5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-100">
                     <UserPlus className="h-4 w-4" />
@@ -270,7 +270,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                   aria-hidden="true"
                   className="absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-emerald-900/10 via-emerald-600/5 to-amber-500/10 blur-2xl"
                 />
-                <div className="relative overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_24px_80px_-28px_rgba(6,78,59,0.45)] ring-1 ring-slate-900/5">
+                <div className="relative overflow-hidden rounded-3xl border border-line bg-paper shadow-[0_24px_80px_-28px_rgba(9,39,25,0.5)] ring-1 ring-slate-900/5">
                   <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-amber-300 to-[#138808]" />
 
                   <div className="p-5 sm:p-7">
@@ -280,7 +280,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                           <Lock className="h-4 w-4" />
                           Authorised access
                         </div>
-                        <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">Sign in</h2>
+                        <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-950">Sign in</h2>
                         <p className="mt-0.5 text-[11px] text-slate-500">
                           Use your registered email address and password.
                         </p>
@@ -446,7 +446,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                         <button
                           type="submit"
                           disabled={isLoading}
-                          className="group mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#166534] to-[#15803d] px-4 py-3 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:from-[#14532d] hover:to-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="group mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-bold text-white shadow-lg shadow-emerald-950/25 transition hover:bg-[#0d3323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {isLoading ? (
                             <>

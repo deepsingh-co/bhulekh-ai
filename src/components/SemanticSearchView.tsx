@@ -93,45 +93,45 @@ export const SemanticSearchView: React.FC<SemanticSearchViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs">
+      <div className="paper-card rounded-2xl p-5 sm:p-6">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
+          <span className="h-2 w-2 rounded-full bg-blue-600" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-800">
             Intelligent Cadastral Search
           </span>
         </div>
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+        <h2 className="mt-1.5 font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
           Semantic Natural Language Query Engine
         </h2>
-        <p className="text-xs text-slate-500 mt-0.5">
+        <p className="mt-1 text-xs leading-relaxed text-slate-500">
           Ask questions in plain English or Hinglish. Powered by server-side Gemini NLP to extract owner names, survey numbers, villages, and risk filters.
         </p>
       </div>
 
       {/* Main Search Input Box */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-4">
+      <div className="paper-card space-y-4 rounded-2xl p-5">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             handleExecuteSearch();
           }}
-          className="flex flex-col sm:flex-row gap-2"
+          className="flex flex-col gap-2 sm:flex-row"
         >
-          <div className="flex-1 relative">
-            <Sparkles className="w-4 h-4 text-amber-500 absolute left-3 top-3" />
+          <div className="relative flex-1">
+            <Sparkles className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-500" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. Find agricultural land in Trimbak with survey number 142..."
-              className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#166534] font-medium text-slate-900"
+              className="w-full rounded-xl border border-line bg-canvas/60 py-2.5 pl-9 pr-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-paper focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSearching}
-            className="px-6 py-2 bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold rounded-md transition flex items-center justify-center gap-1.5 shadow-xs shrink-0"
+            className="flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-forest px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-950/20 transition hover:bg-[#0d3323] disabled:opacity-60"
           >
             <Search className="w-4 h-4" />
             {isSearching ? 'Parsing Intent...' : 'Semantic Search'}

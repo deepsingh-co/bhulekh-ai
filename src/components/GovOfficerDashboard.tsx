@@ -5,12 +5,13 @@ import {
   Cpu,
   CheckCircle2,
   Clock,
-  AlertTriangle,
-  ArrowRight,
   FileText,
   TrendingUp,
   FileCheck2,
-  Search
+  ArrowRight,
+  MapPin,
+  Building2,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface GovOfficerDashboardProps {
@@ -21,6 +22,18 @@ interface GovOfficerDashboardProps {
   onStartUpload?: () => void;
   onProcessRecord: (id: string) => void;
 }
+
+const statusStyles: Record<string, string> = {
+  Published: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  Verified: 'border-blue-200 bg-blue-50 text-blue-800',
+  'Pending Verification': 'border-amber-200 bg-amber-50 text-amber-800',
+  Processing: 'border-violet-200 bg-violet-50 text-violet-800',
+  Uploaded: 'border-line bg-canvas text-slate-600',
+  Rejected: 'border-red-200 bg-red-50 text-red-700',
+};
+
+const statusClass = (status: string) =>
+  statusStyles[status] || 'border-line bg-canvas text-slate-600';
 
 export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
   user,
@@ -37,199 +50,212 @@ export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
   const uploadedToday = records.filter(r => r.uploadDate === '2026-09-18' || r.uploadDate?.includes('2026')).length;
   const processingQueue = records.filter(r => r.status === 'Uploaded' || r.status === 'Processing').length;
   const pendingVerification = records.filter(r => r.status === 'Pending Verification').length;
-  const verifiedCount = records.filter(r => r.status === 'Verified' || r.status === 'Published').length;
-  const aiSuccessRate = 96.4; // percent
+  const aiSuccessRate = 96.4;
+
+  const metrics = [
+    {
+      label: 'Records Uploaded Today',
+      value: uploadedToday,
+      note: '+18% vs weekly average',
+      noteClass: 'text-emerald-700 font-semibold',
+      icon: UploadCloud,
+      iconClass: 'bg-blue-50 text-blue-700 ring-blue-100',
+      barClass: 'bg-blue-500',
+      barWidth: '68%',
+    },
+    {
+      label: 'Processing Queue (OCR)',
+      value: processingQueue,
+      note: 'Sarvam Vision OCR + Groq pipeline',
+      noteClass: 'text-slate-500',
+      icon: Cpu,
+      iconClass: 'bg-amber-50 text-amber-700 ring-amber-100',
+      barClass: 'bg-amber-500',
+      barWidth: `${Math.min(100, processingQueue * 10)}%`,
+    },
+    {
+      label: 'AI Success Rate',
+      value: `${aiSuccessRate}%`,
+      note: 'Above 95% confidence threshold',
+      noteClass: 'text-slate-500',
+      icon: CheckCircle2,
+      iconClass: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+      barClass: 'bg-emerald-500',
+      barWidth: `${aiSuccessRate}%`,
+    },
+    {
+      label: 'Pending Verification',
+      value: pendingVerification,
+      note: 'Awaiting officer endorsement',
+      noteClass: 'text-slate-500',
+      icon: Clock,
+      iconClass: 'bg-violet-50 text-violet-700 ring-violet-100',
+      barClass: 'bg-violet-500',
+      barWidth: `${Math.min(100, pendingVerification * 4)}%`,
+    },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Top Banner / Officer Welcome */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5 md:flex-row md:items-center">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-blue-600"></span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-800 sm:text-xs">
+      {/* Workstation Hero */}
+      <section className="hero-mesh relative overflow-hidden rounded-2xl border border-emerald-950/30 px-5 py-5 text-white shadow-[0_24px_60px_-40px_rgba(9,39,25,0.8)] sm:px-6 sm:py-6">
+        <div aria-hidden="true" className="fine-grid pointer-events-none absolute inset-0 opacity-60" />
+        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Government Officer Workstation
-            </span>
-          </div>
-          <h2 className="mt-1.5 text-lg font-bold leading-tight text-slate-900 sm:text-xl">
-            Welcome, {officerName} <span className="font-semibold text-slate-600">({officerDesignation})</span>
-          </h2>
-          <p className="mt-1 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
-            Jurisdiction: <span className="font-semibold text-slate-700">{districtName} District</span> • Revenue Department, Government of Maharashtra
-          </p>
-        </div>
-
-        <div className="grid w-full shrink-0 grid-cols-1 gap-2 min-[480px]:grid-cols-2 md:flex md:w-auto md:items-center md:gap-2.5">
-          <button
-            type="button"
-            onClick={() => onNavigateTab('processing_status')}
-            className="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-          >
-            <Cpu className="h-4 w-4 shrink-0 text-slate-600" />
-            Track AI Processing ({processingQueue})
-          </button>
-          <button
-            type="button"
-            onClick={handleUploadClick}
-            className="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#166534] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#14532d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-          >
-            <UploadCloud className="h-4 w-4 shrink-0" />
-            Upload New Land Record
-          </button>
-        </div>
-      </div>
-
-      {/* 5 Required Dashboard Widgets:
-          - Records Uploaded Today
-          - Processing Queue
-          - AI Success Rate
-          - Pending Verification
-          - Recent Uploads */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Records Uploaded Today</span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
-              <UploadCloud className="w-4 h-4" />
+            </div>
+            <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-[1.85rem]">
+              Welcome, {officerName}
+            </h2>
+            <p className="mt-1 text-xs text-emerald-100/65">{officerDesignation}</p>
+            <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-emerald-50/80">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.07] px-2.5 py-1">
+                <MapPin className="h-3 w-3 text-amber-300" />
+                {districtName} District
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.07] px-2.5 py-1">
+                <Building2 className="h-3 w-3 text-amber-300" />
+                Revenue Department
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-emerald-200">
+                <ShieldCheck className="h-3 w-3" />
+                Secure session
+              </span>
             </div>
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900">{uploadedToday}</div>
-          <div className="mt-1 text-[11px] text-slate-500 flex items-center gap-1">
-            <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-            <span className="text-emerald-700 font-semibold">+18%</span> vs weekly average
+
+          <div className="grid w-full shrink-0 grid-cols-1 gap-2 min-[480px]:grid-cols-2 lg:flex lg:w-auto lg:items-center">
+            <button
+              type="button"
+              onClick={() => onNavigateTab('processing_status')}
+              className="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3.5 text-xs font-semibold text-white backdrop-blur transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-900"
+            >
+              <Cpu className="h-4 w-4 shrink-0 text-amber-300" />
+              Track AI Processing ({processingQueue})
+            </button>
+            <button
+              type="button"
+              onClick={handleUploadClick}
+              className="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#f6f3ea] px-4 text-xs font-bold text-forest shadow-lg shadow-emerald-950/30 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-900"
+            >
+              <UploadCloud className="h-4 w-4 shrink-0" />
+              Upload New Land Record
+            </button>
           </div>
         </div>
+      </section>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Processing Queue (OCR)</span>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
-              <Cpu className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900">{processingQueue}</div>
-          <div className="mt-1 text-[11px] text-slate-500">
-            Sarvam Vision OCR + Groq Pipeline
-          </div>
-        </div>
+      {/* KPI Widgets */}
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {metrics.map((metric) => {
+          const Icon = metric.icon;
+          return (
+            <article key={metric.label} className="paper-card rounded-2xl p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                    {metric.label}
+                  </p>
+                  <p className="mt-2 font-display text-[1.7rem] font-extrabold leading-none text-slate-950">
+                    {metric.value}
+                  </p>
+                </div>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${metric.iconClass}`}>
+                  <Icon className="h-4 w-4" />
+                </span>
+              </div>
+              <p className={`mt-3 text-[11px] ${metric.noteClass}`}>{metric.note}</p>
+              <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                <div className={`h-full rounded-full ${metric.barClass}`} style={{ width: metric.barWidth }} />
+              </div>
+            </article>
+          );
+        })}
+      </section>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">AI Success Rate</span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-emerald-700">{aiSuccessRate}%</div>
-          <div className="mt-1 text-[11px] text-slate-500">
-            Above 95% Confidence threshold
-          </div>
-        </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Pending Verification</span>
-            <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center">
-              <Clock className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900">{pendingVerification}</div>
-          <div className="mt-1 text-[11px] text-slate-500">
-            Awaiting Verification Officer endorsement
-          </div>
-        </div>
-      </div>
-
-      {/* Workflow Guidance Banner */}
-      <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#166534] text-white flex items-center justify-center shrink-0">
-            <FileCheck2 className="w-5 h-5 text-amber-300" />
-          </div>
+      {/* SOP Notice */}
+      <section className="flex flex-col gap-3 rounded-2xl border border-line bg-[#f1eee3] p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest text-amber-300 shadow-sm">
+            <FileCheck2 className="h-5 w-5" />
+          </span>
           <div>
-            <h4 className="text-xs font-bold text-[#166534] uppercase tracking-wide">
-              Standard Operating Procedure (SOP) Notice
+            <h4 className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-forest">
+              Standard Operating Procedure (SOP)
             </h4>
-            <p className="text-xs text-slate-700">
-              Government Officers are authorized to upload scanned deeds (PDF/PNG/JPG), review Sarvam Vision OCR status, and submit for verification. Official legal endorsement must be granted by a gazetted Verification Officer.
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Government Officers are authorised to upload scanned deeds (PDF/PNG/JPG), review OCR status, and submit for verification. Legal endorsement is granted by a gazetted Verification Officer.
             </p>
           </div>
         </div>
         <button
+          type="button"
           onClick={() => onNavigateTab('upload_record')}
-          className="hidden md:inline-flex text-xs font-bold text-[#166534] hover:underline whitespace-nowrap"
+          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-lg px-1 py-1 text-[11px] font-bold text-emerald-800 transition hover:text-emerald-950 sm:self-auto"
         >
-          View Upload Guidelines &rarr;
+          View upload guidelines
+          <ArrowRight className="h-3.5 w-3.5" />
         </button>
-      </div>
+      </section>
 
-      {/* Recent Uploads Table */}
-      <div className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+      {/* Recent Uploads */}
+      <section className="paper-card overflow-hidden rounded-2xl">
+        <div className="flex flex-col justify-between gap-2 border-b border-line px-5 py-4 sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Recent Land Record Uploads</h3>
-            <p className="text-xs text-slate-500">
-              Track the ingestion lifecycle from raw scanned document to AI structured extraction.
+            <h3 className="font-display text-base font-extrabold text-slate-950">Recent Land Record Uploads</h3>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Track the ingestion lifecycle from scanned document to structured extraction.
             </p>
           </div>
           <button
+            type="button"
             onClick={() => onNavigateTab('submitted_records')}
-            className="text-xs font-semibold text-[#2563EB] hover:underline flex items-center gap-1"
+            className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-emerald-800 transition hover:text-emerald-950"
           >
             View all uploaded records ({records.length})
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        {/* Mobile Recent Uploads Cards (< md screens) */}
-        <div className="md:hidden divide-y divide-slate-100">
+        {/* Mobile Recent Uploads Cards */}
+        <div className="divide-y divide-line/80 md:hidden">
           {records.slice(0, 5).map((record) => {
             const isNeedsProcessing = record.status === 'Uploaded';
             return (
-              <div key={record.id} className="p-4 space-y-3 bg-white hover:bg-slate-50/60 transition">
+              <div key={record.id} className="space-y-3 bg-paper p-4 transition hover:bg-emerald-50/20">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-bold text-slate-900 text-sm font-mono">{record.id}</div>
+                    <div className="font-mono text-sm font-bold text-slate-900">{record.id}</div>
                     <div className="text-[11px] text-slate-500">
-                      Survey: {record.surveyNumber} • Khata: {record.khataNumber}
+                      Survey: {record.surveyNumber} · Khata: {record.khataNumber}
                     </div>
                   </div>
-                  <span
-                    className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold shrink-0 ${
-                      record.status === 'Published'
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : record.status === 'Verified'
-                        ? 'bg-blue-100 text-blue-800'
-                        : record.status === 'Pending Verification'
-                        ? 'bg-amber-100 text-amber-800'
-                        : record.status === 'Processing'
-                        ? 'bg-purple-100 text-purple-800 animate-pulse'
-                        : 'bg-slate-100 text-slate-700'
-                    }`}
-                  >
+                  <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${statusClass(record.status)}`}>
                     {record.status}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-200/70">
+                <div className="grid grid-cols-2 gap-2 rounded-xl border border-line/80 bg-canvas/70 p-2.5 text-xs">
                   <div>
-                    <span className="text-[10px] text-slate-400 block">Owner:</span>
-                    <span className="font-semibold text-slate-900 truncate block">{record.ownerName}</span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">Owner</span>
+                    <span className="mt-0.5 block truncate font-semibold text-slate-900">{record.ownerName}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block">Location:</span>
-                    <span className="font-medium text-slate-800 truncate block">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">Location</span>
+                    <span className="mt-0.5 block truncate font-medium text-slate-800">
                       {record.village}, {record.district}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block">File:</span>
-                    <span className="font-medium text-slate-800 truncate block text-[11px]">{record.documentName}</span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">File</span>
+                    <span className="mt-0.5 block truncate text-[11px] font-medium text-slate-800">{record.documentName}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block">Confidence:</span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">Confidence</span>
                     <span
-                      className={`font-bold ${
+                      className={`mt-0.5 block font-bold ${
                         record.overallConfidence >= 95
                           ? 'text-emerald-700'
                           : record.overallConfidence >= 70
@@ -244,19 +270,19 @@ export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-1">
+                <div className="pt-0.5">
                   {isNeedsProcessing ? (
                     <button
                       onClick={() => onProcessRecord(record.id)}
-                      className="w-full py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-md transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                      className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-forest py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#0d3323]"
                     >
-                      <Cpu className="w-4 h-4" />
+                      <Cpu className="h-4 w-4 text-amber-300" />
                       Run AI OCR Extraction
                     </button>
                   ) : (
                     <button
                       onClick={() => onSelectRecord(record)}
-                      className="w-full py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md transition cursor-pointer text-center"
+                      className="w-full cursor-pointer rounded-lg border border-line bg-paper py-2 text-xs font-semibold text-slate-700 transition hover:bg-canvas"
                     >
                       View Record Details
                     </button>
@@ -267,10 +293,10 @@ export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
           })}
         </div>
 
-        {/* Desktop Table View (>= md screens) */}
-        <div className="hidden md:block overflow-x-auto">
+        {/* Desktop Table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+            <thead className="border-b border-line bg-[#f4f1e7] text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">
               <tr>
                 <th className="px-4 py-3">Record ID & Survey</th>
                 <th className="px-4 py-3">Owner & Location</th>
@@ -280,27 +306,27 @@ export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line/80">
               {records.slice(0, 5).map((record) => {
                 const isNeedsProcessing = record.status === 'Uploaded';
                 return (
-                  <tr key={record.id} className="hover:bg-slate-50/80 transition">
-                    <td className="px-4 py-3">
+                  <tr key={record.id} className="transition hover:bg-emerald-50/25">
+                    <td className="px-4 py-3.5">
                       <div className="font-mono font-bold text-slate-900">{record.id}</div>
-                      <div className="text-[11px] text-slate-500">Survey: {record.surveyNumber} • Khata: {record.khataNumber}</div>
+                      <div className="mt-0.5 text-[11px] text-slate-500">Survey: {record.surveyNumber} · Khata: {record.khataNumber}</div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <div className="font-semibold text-slate-900">{record.ownerName}</div>
-                      <div className="text-[11px] text-slate-500">{record.village}, {record.taluka}, {record.district}</div>
+                      <div className="mt-0.5 text-[11px] text-slate-500">{record.village}, {record.taluka}, {record.district}</div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <div className="flex items-center gap-1.5 text-slate-700">
-                        <FileText className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        <span className="truncate max-w-[140px]">{record.documentName}</span>
+                        <FileText className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <span className="max-w-[150px] truncate">{record.documentName}</span>
                       </div>
-                      <div className="text-[10px] text-slate-400">{record.fileSize} • {record.documentType}</div>
+                      <div className="mt-0.5 text-[10px] text-slate-400">{record.fileSize} · {record.documentType}</div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       {record.overallConfidence > 0 ? (
                         <div>
                           <div className="flex items-center gap-1.5">
@@ -314,51 +340,41 @@ export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
                               {record.overallConfidence}%
                             </span>
                             <span className="text-[10px] text-slate-400">
-                              {record.overallConfidence >= 95 ? '(Verified by AI)' : record.overallConfidence >= 70 ? '(Review Queue)' : '(Manual Check)'}
+                              {record.overallConfidence >= 95 ? 'Verified' : record.overallConfidence >= 70 ? 'Review' : 'Manual'}
                             </span>
                           </div>
-                          <div className="w-24 bg-slate-200 h-1.5 rounded-full overflow-hidden mt-1">
+                          <div className="mt-1.5 h-1.5 w-24 overflow-hidden rounded-full bg-slate-100">
                             <div
-                              className={`h-full ${
-                                record.overallConfidence >= 95 ? 'bg-emerald-600' : record.overallConfidence >= 70 ? 'bg-amber-500' : 'bg-red-500'
+                              className={`h-full rounded-full ${
+                                record.overallConfidence >= 95 ? 'bg-emerald-500' : record.overallConfidence >= 70 ? 'bg-amber-500' : 'bg-red-500'
                               }`}
                               style={{ width: `${record.overallConfidence}%` }}
-                            ></div>
+                            />
                           </div>
                         </div>
                       ) : (
-                        <span className="text-slate-400 font-mono text-[11px]">Pending AI OCR</span>
+                        <span className="font-mono text-[11px] text-slate-400">Pending OCR</span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${
-                        record.status === 'Published'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : record.status === 'Verified'
-                          ? 'bg-blue-100 text-blue-800'
-                          : record.status === 'Pending Verification'
-                          ? 'bg-amber-100 text-amber-800'
-                          : record.status === 'Processing'
-                          ? 'bg-purple-100 text-purple-800 animate-pulse'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}>
+                    <td className="px-4 py-3.5">
+                      <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${statusClass(record.status)}`}>
                         {record.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-4 py-3.5 text-right">
                       <div className="flex items-center justify-end gap-2">
                         {isNeedsProcessing ? (
                           <button
                             onClick={() => onProcessRecord(record.id)}
-                            className="px-2.5 py-1 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded transition flex items-center gap-1 shadow-2xs"
+                            className="flex items-center gap-1 rounded-lg bg-forest px-2.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#0d3323]"
                           >
-                            <Cpu className="w-3.5 h-3.5" />
+                            <Cpu className="h-3.5 w-3.5 text-amber-300" />
                             Run AI OCR
                           </button>
                         ) : (
                           <button
                             onClick={() => onSelectRecord(record)}
-                            className="px-2.5 py-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition"
+                            className="rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-canvas"
                           >
                             View Details
                           </button>
@@ -371,7 +387,7 @@ export const GovOfficerDashboard: React.FC<GovOfficerDashboardProps> = ({
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
