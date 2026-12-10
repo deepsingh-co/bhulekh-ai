@@ -115,14 +115,14 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
           </button>
 
           {currentView === 'landing' ? (
-            <nav className="hidden flex-1 items-center justify-center min-[960px]:flex" aria-label="Landing page sections">
+            <nav className="hidden flex-1 items-center justify-center min-[1100px]:flex" aria-label="Landing page sections">
               <div className="flex items-center gap-0.5 rounded-full border border-line bg-paper/70 p-1 shadow-sm">
                 {NAV_ITEMS.map((item) => (
                   <button
                     key={item.sectionId}
                     type="button"
                     onClick={() => goToSection(item.sectionId)}
-                    className="cursor-pointer rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-white hover:text-emerald-900 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    className="cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-white hover:text-emerald-900 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                   >
                     {item.label}
                   </button>
@@ -130,16 +130,16 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
               </div>
             </nav>
           ) : (
-            <nav className="hidden flex-1 items-center justify-center gap-2 min-[960px]:flex" aria-label="Breadcrumb">
+            <nav className="hidden flex-1 items-center justify-center gap-2 min-[1100px]:flex" aria-label="Breadcrumb">
               <button
                 type="button"
                 onClick={() => goTo('landing')}
-                className="inline-flex cursor-pointer items-center rounded py-1.5 text-[11px] font-semibold text-slate-600 transition hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                className="inline-flex cursor-pointer items-center whitespace-nowrap rounded py-1.5 text-[11px] font-semibold text-slate-600 transition hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
                 Home
               </button>
               <ChevronRight className="h-3 w-3 text-slate-400" aria-hidden="true" />
-              <span aria-current="page" className="text-[11px] font-bold text-slate-700">
+              <span aria-current="page" className="whitespace-nowrap text-[11px] font-bold text-slate-700">
                 {currentView === 'login' ? 'Secure sign-in' : 'Citizen registration'}
               </span>
             </nav>
@@ -153,9 +153,10 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
               aria-label={`${t('select_language')}: ${languageOption.name} (${languageOption.code.toUpperCase()})`}
             >
               <Languages className="h-4 w-4 text-emerald-700" />
-              <span className="hidden sm:inline">{languageOption.flag}</span>
+              <span className="hidden text-sm leading-none sm:inline">{languageOption.flag}</span>
               <span className="uppercase sm:hidden">{languageOption.code}</span>
-              <span className="hidden sm:inline">{languageOption.nativeName}</span>
+              <span className="hidden uppercase sm:inline lg:hidden">{languageOption.code}</span>
+              <span className="hidden lg:inline">{languageOption.nativeName}</span>
             </button>
 
             <span className="hidden h-6 w-px bg-slate-200 sm:block" aria-hidden="true" />
@@ -168,7 +169,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
             <button
               type="button"
               onClick={() => setIsMenuOpen((open) => !open)}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-paper/80 text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-[960px]:hidden"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-paper/80 text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-[1100px]:hidden"
               aria-expanded={isMenuOpen}
               aria-controls="public-mobile-menu"
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -180,7 +181,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
 
         {/* Compact navigation menu for mobile and tablet */}
         {isMenuOpen && (
-          <div id="public-mobile-menu" className="border-t border-line bg-canvas px-4 py-3 min-[960px]:hidden">
+          <div id="public-mobile-menu" className="border-t border-line bg-canvas px-4 py-3 min-[1100px]:hidden">
             <nav className="flex flex-col gap-1" aria-label="Public navigation">
               {currentView === 'landing' ? (
                 NAV_ITEMS.map((item) => (
