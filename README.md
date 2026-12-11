@@ -13,7 +13,7 @@
 
 A full-stack government land records platform built around the **Digital India Land Records Modernisation Programme (DILRMP 2.0)**.
 
-[Overview](#overview) · [Features](#features) · [Roles](#role-based-workspaces) · [Getting started](#getting-started) · [API](#api-overview)
+[Overview](#overview) · [Features](#features) · [Interface](#interface-design) · [Roles](#role-based-workspaces) · [Getting started](#getting-started) · [API](#api-overview)
 
 </div>
 
@@ -25,6 +25,8 @@ Bhulekh AI digitises scanned Indian land records such as **7/12 extracts, Khatau
 
 Verified records are sealed with a SHA-256-backed QR code and exposed through a public citizen portal with multilingual search, cadastral GIS maps, certified extracts and tamper verification.
 
+The interface uses a warm paper-and-forest visual system with editorial typography, role-aware navigation and responsive layouts from small phones to wide desktops.
+
 > **Note:** This is an SIH 2026 demonstration project with synthetic data. It is **not** an official Government of India service.
 
 ---
@@ -32,8 +34,9 @@ Verified records are sealed with a SHA-256-backed QR code and exposed through a 
 ## Features
 
 ### Public landing & authentication
-- Responsive government landing page with a secure single sign-on card
+- Responsive government landing page with sticky section navigation and a secure single sign-on card
 - Four role-based workspaces with demo accounts
+- Citizen self-registration with state and district selection
 - 11 Indian languages (English, हिन्दी, मराठी, বাংলা, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ)
 - Password login plus an OTP reset flow
 - JWT access/refresh tokens and bcrypt password hashing
@@ -71,6 +74,19 @@ Verified records are sealed with a SHA-256-backed QR code and exposed through a 
 
 ---
 
+## Interface design
+
+The portal uses one editorial design system across public pages, officer workstations and the citizen portal:
+
+- **Warm paper canvas** (`#F6F3EA`) with off-white paper cards, fine borders and restrained shadows.
+- **Forest green** (`#123B2A` / `#0A2A1D`) for hero panels, the authenticated sidebar and the public footer, with **gold** accents for seals, highlights and status details.
+- **Manrope** display headings, **Inter** body copy and **JetBrains Mono** for record IDs and technical labels.
+- A sticky, role-aware header with the tricolour strip. The public section nav collapses into an accessible menu below `1100px` so navigation labels never wrap.
+- Consistent navigation patterns across roles: a dark forest sidebar for officers and administrators, and a citizen-only public portal without officer menus.
+- Responsive layouts from 320px phones to wide desktops, with visible focus rings and status conveyed by text and icons as well as colour.
+
+---
+
 ## Role-based workspaces
 
 All seeded demo accounts use the password **`GovPortal@2026`** unless changed.
@@ -84,6 +100,12 @@ All seeded demo accounts use the password **`GovPortal@2026`** unless changed.
 
 The OTP demo flow accepts **`123456`**.
 
+### Access rules
+
+- Citizen accounts are restricted to the public citizen portal.
+- Officers can open the citizen search preview without changing their signed-in role.
+- Navigation is derived from the authenticated account; citizens never receive officer or administrator menus.
+
 ---
 
 ## Tech stack
@@ -91,6 +113,7 @@ The OTP demo flow accepts **`123456`**.
 | Layer | Technology |
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4 |
+| Design system | Warm paper and forest-green tokens, paper-card surfaces, Manrope + Inter |
 | UI & maps | Lucide React, Leaflet, OpenStreetMap |
 | Backend | Node.js, Express 4, tsx |
 | AI | Google Gemini via `@google/genai` |
