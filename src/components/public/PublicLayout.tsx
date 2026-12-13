@@ -7,13 +7,14 @@ import {
   Languages,
   LogIn,
   Menu,
+  Search,
   UserPlus,
   X,
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { LanguageSelectorModal } from '../LanguageSelectorModal';
 
-export type PublicView = 'landing' | 'login' | 'signup';
+export type PublicView = 'landing' | 'login' | 'signup' | 'citizen-portal';
 
 interface PublicLayoutProps {
   children: React.ReactNode;
@@ -115,18 +116,27 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
           </button>
 
           {currentView === 'landing' ? (
-            <nav className="hidden flex-1 items-center justify-center min-[1100px]:flex" aria-label="Landing page sections">
+            <nav className="hidden flex-1 items-center justify-center min-[1100px]:flex" aria-label="Public navigation">
               <div className="flex items-center gap-0.5 rounded-full border border-line bg-paper/70 p-1 shadow-sm">
                 {NAV_ITEMS.map((item) => (
                   <button
                     key={item.sectionId}
                     type="button"
                     onClick={() => goToSection(item.sectionId)}
-                    className="cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-white hover:text-emerald-900 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    className="cursor-pointer whitespace-nowrap rounded-full px-2 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-white hover:text-emerald-900 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                   >
                     {item.label}
                   </button>
                 ))}
+                <span className="mx-1 h-4 w-px bg-line" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() => goTo('citizen-portal')}
+                  className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-300/70 bg-amber-100/70 px-3 py-1.5 text-[11px] font-extrabold text-emerald-950 shadow-sm transition hover:border-amber-400 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                >
+                  <Search className="h-3 w-3 text-amber-700" aria-hidden="true" />
+                  Citizen portal
+                </button>
               </div>
             </nav>
           ) : (
@@ -155,8 +165,8 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
               <Languages className="h-4 w-4 text-emerald-700" />
               <span className="hidden text-sm leading-none sm:inline">{languageOption.flag}</span>
               <span className="uppercase sm:hidden">{languageOption.code}</span>
-              <span className="hidden uppercase sm:inline lg:hidden">{languageOption.code}</span>
-              <span className="hidden lg:inline">{languageOption.nativeName}</span>
+              <span className="hidden uppercase sm:max-xl:inline">{languageOption.code}</span>
+              <span className="hidden xl:inline">{languageOption.nativeName}</span>
             </button>
 
             <span className="hidden h-6 w-px bg-slate-200 sm:block" aria-hidden="true" />
@@ -184,16 +194,29 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({
           <div id="public-mobile-menu" className="border-t border-line bg-canvas px-4 py-3 min-[1100px]:hidden">
             <nav className="flex flex-col gap-1" aria-label="Public navigation">
               {currentView === 'landing' ? (
-                NAV_ITEMS.map((item) => (
+                <>
+                  {NAV_ITEMS.map((item) => (
+                    <button
+                      key={item.sectionId}
+                      type="button"
+                      onClick={() => goToSection(item.sectionId)}
+                      className="rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
                   <button
-                    key={item.sectionId}
                     type="button"
-                    onClick={() => goToSection(item.sectionId)}
-                    className="rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    onClick={() => goTo('citizen-portal')}
+                    className="mt-1 flex items-center justify-between rounded-lg border border-amber-300/70 bg-amber-100/70 px-3 py-2.5 text-left text-xs font-extrabold text-emerald-950 transition hover:border-amber-400 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                   >
-                    {item.label}
+                    <span className="inline-flex items-center gap-2">
+                      <Search className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                      Citizen portal
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
-                ))
+                </>
               ) : (
                 <button
                   type="button"

@@ -27,6 +27,7 @@ import { loginUser } from '../services/api';
 interface LoginPageProps {
   onLoginSuccess: (user: User) => void;
   onNavigate: (view: PublicView) => void;
+  initialRole?: UserRole;
 }
 
 interface RolePreset {
@@ -73,10 +74,11 @@ const ROLE_PRESETS: RolePreset[] = [
   },
 ];
 
-export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate }) => {
+export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate, initialRole = 'GOVERNMENT_OFFICER' }) => {
   const { currentLanguage, languageOption, setLanguage, supportedLanguages, t } = useLanguage();
-  const [selectedRole, setSelectedRole] = useState<UserRole>('GOVERNMENT_OFFICER');
-  const [email, setEmail] = useState('rajesh.sharma@bhulekh.gov.in');
+  const initialPreset = ROLE_PRESETS.find((preset) => preset.role === initialRole) ?? ROLE_PRESETS[0];
+  const [selectedRole, setSelectedRole] = useState<UserRole>(initialPreset.role);
+  const [email, setEmail] = useState(initialPreset.email);
   const [password, setPassword] = useState('GovPortal@2026');
   const [rememberMe, setRememberMe] = useState(true);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
