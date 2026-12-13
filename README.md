@@ -81,7 +81,7 @@ The portal uses one editorial design system across public pages, officer worksta
 - **Warm paper canvas** (`#F6F3EA`) with off-white paper cards, fine borders and restrained shadows.
 - **Forest green** (`#123B2A` / `#0A2A1D`) for hero panels, the authenticated sidebar and the public footer, with **gold** accents for seals, highlights and status details.
 - **Manrope** display headings, **Inter** body copy and **JetBrains Mono** for record IDs and technical labels.
-- A sticky, role-aware header with the tricolour strip. The public section nav collapses into an accessible menu below `1100px` so navigation labels never wrap.
+- A sticky, role-aware header with the tricolour strip. The public navigation includes a highlighted **Citizen portal** entry that opens citizen sign-in, and collapses into an accessible menu below `1100px` so labels never wrap.
 - Consistent navigation patterns across roles: a dark forest sidebar for officers and administrators, and a citizen-only public portal without officer menus.
 - Responsive layouts from 320px phones to wide desktops, with visible focus rings and status conveyed by text and icons as well as colour.
 

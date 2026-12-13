@@ -204,8 +204,14 @@ function BhulekhApp() {
 
   // Public entry: marketing landing page, dedicated sign-in and citizen registration.
   if (!currentUser) {
-    if (publicView === 'login') {
-      return <LoginPage onLoginSuccess={handleAuthenticated} onNavigate={handlePublicNavigate} />;
+    if (publicView === 'login' || publicView === 'citizen-portal') {
+      return (
+        <LoginPage
+          initialRole={publicView === 'citizen-portal' ? 'CITIZEN' : undefined}
+          onLoginSuccess={handleAuthenticated}
+          onNavigate={handlePublicNavigate}
+        />
+      );
     }
 
     if (publicView === 'signup') {
